@@ -322,12 +322,17 @@
       const wrap = document.getElementById(wrapId);
       if (!img) return;
       if (data.logo) {
-        img.src = data.logo;
+        img.removeAttribute("hidden");
         img.hidden = false;
+        img.style.display = "block";
+        img.alt = "Contrassegno elettorale";
+        if (img.src !== data.logo) img.src = data.logo;
         if (wrap) wrap.classList.add("has-logo");
       } else {
         img.removeAttribute("src");
+        img.alt = "";
         img.hidden = true;
+        img.style.display = "";
         if (wrap) wrap.classList.remove("has-logo");
       }
     });
@@ -556,8 +561,14 @@
       logoPreview.hidden = false;
       logoDropText.textContent = file.name;
       btnRimuoviLogo.hidden = false;
-      setStatus("Logo caricato.", "is-ok");
+      setStatus("Logo caricato in alto a destra sul modulo.", "is-ok");
       updatePreview();
+      // Assicura il ridimensionamento dopo il decode dell’immagine
+      const previewLogos = ["mLogo1", "mLogo2"].map((id) => document.getElementById(id)).filter(Boolean);
+      previewLogos.forEach((img) => {
+        if (img.complete) scalePreview();
+        else img.addEventListener("load", () => scalePreview(), { once: true });
+      });
       scheduleSave();
     };
     reader.onerror = () => setStatus("Impossibile leggere il file logo.", "is-error");
