@@ -66,42 +66,50 @@
             <label class="field">
               <span>Nome lista <em>*</em></span>
               <input type="text" name="nomeLista" id="nomeLista" required maxlength="120" placeholder="Es. Lista Civica Futuro Grottaglie" autocomplete="organization" />
-              <span class="field-msg" data-error-for="nomeLista" hidden></span>
+              <div class="field-meta"><span class="field-msg" data-error-for="nomeLista"></span></div>
             </label>
 
             <label class="field">
               <span>Descrizione del contrassegno <em>*</em></span>
               <textarea name="descrizioneContrassegno" id="descrizioneContrassegno" required maxlength="600" rows="4" placeholder="Descrizione del simbolo elettorale (colori, figure, motto) come da deposito"></textarea>
-              <span class="field-hint">Campo obbligatorio. Usa più righe se serve.</span>
-              <span class="field-msg" data-error-for="descrizioneContrassegno" hidden></span>
+              <div class="field-meta">
+                <span class="field-hint">Campo obbligatorio. Usa più righe se serve.</span>
+                <span class="field-msg" data-error-for="descrizioneContrassegno"></span>
+              </div>
             </label>
 
             <div class="grid-2">
               <label class="field">
                 <span>N. consiglieri da eleggere</span>
                 <input type="number" name="nConsiglieri" id="nConsiglieri" value="24" readonly tabindex="-1" aria-readonly="true" />
-                <span class="field-hint">Fissato a 24 per Grottaglie (popolazione legale Censimento 2021: 30.869 ab.).</span>
-                <span class="field-msg" data-error-for="nConsiglieri" hidden></span>
+                <div class="field-meta">
+                  <span class="field-hint">Fissato a 24 per Grottaglie (pop. legale 30.869).</span>
+                  <span class="field-msg" data-error-for="nConsiglieri"></span>
+                </div>
               </label>
               <label class="field">
                 <span>Data elezione</span>
                 <input type="date" name="dataElezione" id="dataElezione" />
-                <span class="field-msg" data-error-for="dataElezione" hidden></span>
+                <div class="field-meta"><span class="field-msg" data-error-for="dataElezione"></span></div>
               </label>
             </div>
 
             <div class="field logo-field">
               <span>Logo grafico (in alto a destra sul modulo)</span>
-              <p class="field-hint">Facoltativo. Se assente, lo spazio in alto a destra resta bianco, senza contorni.</p>
+              <div class="field-meta">
+                <span class="field-hint">Facoltativo. Se assente, lo spazio in alto a destra resta bianco, senza contorni.</span>
+              </div>
               <div class="logo-row">
                 <label class="logo-drop" for="logoFile">
                   <input type="file" id="logoFile" name="logoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
                   <span class="logo-drop-text" id="logoDropText">Carica immagine (PNG, JPG, WEBP, SVG)</span>
                 </label>
-                <button type="button" class="btn btn-ghost btn-small" id="btn-rimuovi-logo" hidden>Rimuovi</button>
+                <button type="button" class="btn btn-ghost btn-small" id="btn-rimuovi-logo" disabled>Rimuovi</button>
               </div>
-              <div class="logo-preview" id="logoPreview" hidden>
-                <img id="logoPreviewImg" alt="Anteprima logo lista" />
+              <div class="logo-preview-slot">
+                <div class="logo-preview is-empty" id="logoPreview">
+                  <img id="logoPreviewImg" alt="Anteprima logo lista" />
+                </div>
               </div>
             </div>
           </fieldset>
@@ -119,43 +127,46 @@
                 <label class="field">
                   <span>Cognome <em>*</em></span>
                   <input type="text" name="cognome" id="cognome" maxlength="80" autocomplete="family-name" />
-                  <span class="field-msg" data-error-for="cognome" hidden></span>
+                  <div class="field-meta"><span class="field-msg" data-error-for="cognome"></span></div>
                 </label>
                 <label class="field">
                   <span>Nome <em>*</em></span>
                   <input type="text" name="nome" id="nome" maxlength="80" autocomplete="given-name" />
-                  <span class="field-msg" data-error-for="nome" hidden></span>
+                  <div class="field-meta"><span class="field-msg" data-error-for="nome"></span></div>
                 </label>
               </div>
 
               <label class="field">
                 <span>Eventuale cognome del coniuge (facoltativo)</span>
                 <input type="text" name="cognomeConiuge" id="cognomeConiuge" maxlength="80" placeholder="Solo se si intende aggiungerlo" />
+                <div class="field-meta"></div>
               </label>
 
               <div class="grid-2">
                 <label class="field">
                   <span>Nato/a a <em>*</em></span>
                   <input type="text" name="natoA" id="natoA" maxlength="80" placeholder="Comune di nascita" />
-                  <span class="field-msg" data-error-for="natoA" hidden></span>
+                  <div class="field-meta"><span class="field-msg" data-error-for="natoA"></span></div>
                 </label>
                 <label class="field">
                   <span>Data di nascita <em>*</em></span>
                   <input type="date" name="dataNascita" id="dataNascita" max="" />
-                  <span class="field-msg" data-error-for="dataNascita" hidden></span>
+                  <div class="field-meta"><span class="field-msg" data-error-for="dataNascita"></span></div>
                 </label>
               </div>
 
               <label class="field">
                 <span>Altro Comune di candidatura (stessa data)</span>
                 <input type="text" name="altroComune" id="altroComune" maxlength="80" placeholder="Lasciare vuoto se non candidati altrove" />
-                <span class="field-hint">Compilare solo se ci si candida anche in un altro Comune nella stessa data (max 2).</span>
+                <div class="field-meta">
+                  <span class="field-hint">Compilare solo se candidatura anche in altro Comune (stessa data, max 2).</span>
+                </div>
               </label>
 
               <label class="field">
                 <span>Domicilio (per sezione autenticazione)</span>
                 <input type="text" name="domicilio" id="domicilio" maxlength="160" placeholder="Via/Piazza, n., CAP, Comune" autocomplete="street-address" />
-                <span class="field-msg" data-error-for="domicilio" hidden></span>
+                <div class="field-meta"><span class="field-msg" data-error-for="domicilio"></span></div>
               </label>
 
               <div class="grid-2">
@@ -168,26 +179,28 @@
                     <option value="Passaporto">Passaporto</option>
                     <option value="Altro">Altro</option>
                   </select>
-                  <span class="field-msg" data-error-for="tipoDocumento" hidden></span>
+                  <div class="field-meta"><span class="field-msg" data-error-for="tipoDocumento"></span></div>
                 </label>
                 <label class="field">
                   <span>N. documento</span>
                   <input type="text" name="nDocumento" id="nDocumento" maxlength="40" class="uppercase" autocomplete="off" />
-                  <span class="field-msg" data-error-for="nDocumento" hidden></span>
+                  <div class="field-meta"><span class="field-msg" data-error-for="nDocumento"></span></div>
                 </label>
               </div>
 
               <label class="field" id="tipoDocumentoAltroWrap" hidden>
                 <span>Specifica tipo documento</span>
                 <input type="text" name="tipoDocumentoAltro" id="tipoDocumentoAltro" maxlength="60" placeholder="Es. Permesso di soggiorno" />
-                <span class="field-msg" data-error-for="tipoDocumentoAltro" hidden></span>
+                <div class="field-meta"><span class="field-msg" data-error-for="tipoDocumentoAltro"></span></div>
               </label>
 
               <label class="field">
                 <span>Data di firma</span>
                 <input type="date" name="dataFirma" id="dataFirma" />
-                <span class="field-msg" data-error-for="dataFirma" hidden></span>
-                <span class="field-hint">Luogo fissato a Grottaglie sul modello.</span>
+                <div class="field-meta">
+                  <span class="field-hint">Luogo fissato a Grottaglie sul modello.</span>
+                  <span class="field-msg" data-error-for="dataFirma"></span>
+                </div>
               </label>
 
               <label class="toggle">
@@ -199,7 +212,7 @@
               <label class="field">
                 <span>Rappresentante / partito-movimento da delegare</span>
                 <input type="text" name="delegato" id="delegato" maxlength="160" placeholder="Di norma coincide con la lista" />
-                <span class="field-msg" data-error-for="delegato" hidden></span>
+                <div class="field-meta"><span class="field-msg" data-error-for="delegato"></span></div>
               </label>
             </div>
           </fieldset>

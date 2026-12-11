@@ -96,10 +96,9 @@
       input.classList.add("is-valid");
     }
     if (msg) {
-      msg.textContent = message;
-      msg.hidden = !message;
-      msg.classList.toggle("is-error", state === "error");
-      msg.classList.toggle("is-warn", state === "warn");
+      msg.textContent = message || "";
+      msg.classList.toggle("is-error", state === "error" && Boolean(message));
+      msg.classList.toggle("is-warn", state === "warn" && Boolean(message));
     }
   }
 
@@ -109,7 +108,6 @@
       el.removeAttribute("aria-invalid");
     });
     $$(".field-msg").forEach((el) => {
-      el.hidden = true;
       el.textContent = "";
       el.classList.remove("is-error", "is-warn");
     });
@@ -509,9 +507,10 @@
       logoDataUrl = data.logoDataUrl;
       logoFileName = data.logoFileName || "logo-salvato";
       logoPreviewImg.src = logoDataUrl;
-      logoPreview.hidden = false;
+      logoPreview.classList.remove("is-empty");
       logoDropText.textContent = logoFileName;
       btnRimuoviLogo.hidden = false;
+      btnRimuoviLogo.disabled = false;
     }
 
     syncDocAltroVisibility();
@@ -541,10 +540,11 @@
     logoDataUrl = "";
     logoFileName = "";
     logoInput.value = "";
-    logoPreview.hidden = true;
+    logoPreview.classList.add("is-empty");
     logoPreviewImg.removeAttribute("src");
     logoDropText.textContent = "Carica immagine (PNG, JPG, WEBP, SVG)";
-    btnRimuoviLogo.hidden = true;
+    btnRimuoviLogo.hidden = false;
+    btnRimuoviLogo.disabled = true;
     updatePreview();
     scheduleSave();
   }
@@ -565,9 +565,10 @@
       logoDataUrl = String(reader.result || "");
       logoFileName = file.name;
       logoPreviewImg.src = logoDataUrl;
-      logoPreview.hidden = false;
+      logoPreview.classList.remove("is-empty");
       logoDropText.textContent = file.name;
       btnRimuoviLogo.hidden = false;
+      btnRimuoviLogo.disabled = false;
       setStatus("Logo caricato in alto a destra sul modulo.", "is-ok");
       updatePreview();
       // Assicura il ridimensionamento dopo il decode dell’immagine
@@ -770,6 +771,11 @@
 
   const dataNascitaEl = $("#dataNascita");
   if (dataNascitaEl) dataNascitaEl.max = todayIso();
+
+  if (btnRimuoviLogo && !logoDataUrl) {
+    btnRimuoviLogo.hidden = false;
+    btnRimuoviLogo.disabled = true;
+  }
 
   restoreDraft();
   syncDocAltroVisibility();
