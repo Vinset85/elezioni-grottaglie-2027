@@ -103,13 +103,6 @@
   padding: 1mm;
 }
 
-.a7-logo-top-sm {
-  width: 20mm;
-  height: 20mm;
-  min-width: 20mm;
-  min-height: 20mm;
-}
-
 .a7-logo-top .logo-img,
 .a7-logo-top img {
   display: block;
