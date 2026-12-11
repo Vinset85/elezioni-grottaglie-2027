@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Genera il modulo di pre-adesione per le liste elettorali delle Amministrative 2027 del Comune di Grottaglie." />
+  <title>Modulo Pre-Adesione · Elezioni Grottaglie 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/modulo.css" />
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <p class="brand">Grottaglie · Amministrative 2027</p>
+      <nav class="header-nav">
+        <a href="#compila">Compila</a>
+        <a href="#anteprima">Anteprima</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>Modulo di pre-adesione</h1>
+          <p class="hero-lead">Personalizza il modulo con il nome della lista e, se vuoi, il logo. Compila i dati del candidato per scaricare un PDF già pronto da stampare fronte/retro.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#compila">Inizia a compilare</a>
+            <button type="button" class="btn btn-ghost" id="btn-scarica-hero" disabled>Scarica PDF</button>
+          </div>
+          <p class="hero-note">I dati restano sul tuo dispositivo: nulla viene inviato a un server.</p>
+        </div>
+        <aside class="hero-panel" aria-label="Sintesi servizio">
+          <div class="panel-item">
+            <span class="panel-label">Formato</span>
+            <strong>PDF A4 · 2 pagine</strong>
+          </div>
+          <div class="panel-item">
+            <span class="panel-label">Stampa</span>
+            <strong>Fronte / retro</strong>
+          </div>
+          <div class="panel-item">
+            <span class="panel-label">Privacy</span>
+            <strong>Elaborazione locale</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="editor" id="compila">
+      <div class="wrap editor-grid">
+        <form class="composer" id="form-adesione" novalidate>
+          <fieldset class="block">
+            <legend>Dati della lista</legend>
+            <p class="block-hint">Obbligatorio: il nome della lista viene inserito in tutti gli spazi previsti dal modulo.</p>
+
+            <label class="field">
+              <span>Nome lista civica / movimento politico <em>*</em></span>
+              <input type="text" name="nomeLista" id="nomeLista" required maxlength="120" placeholder="Es. Lista Civica Futuro Grottaglie" autocomplete="organization" />
+            </label>
+
+            <label class="field">
+              <span>Candidato/a Sindaco collegato/a</span>
+              <input type="text" name="candidatoSindaco" id="candidatoSindaco" maxlength="100" placeholder="Facoltativo" />
+            </label>
+
+            <div class="field logo-field">
+              <span>Logo / contrassegno elettorale</span>
+              <p class="field-hint">Facoltativo. Se assente, lo spazio sul modulo resta bianco.</p>
+              <div class="logo-row">
+                <label class="logo-drop" for="logoFile">
+                  <input type="file" id="logoFile" name="logoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
+                  <span class="logo-drop-text" id="logoDropText">Carica immagine (PNG, JPG, WEBP, SVG)</span>
+                </label>
+                <button type="button" class="btn btn-ghost btn-small" id="btn-rimuovi-logo" hidden>Rimuovi</button>
+              </div>
+              <div class="logo-preview" id="logoPreview" hidden>
+                <img id="logoPreviewImg" alt="Anteprima logo lista" />
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="block">
+            <legend>Dati del pre-aderente</legend>
+            <label class="toggle">
+              <input type="checkbox" id="precompilaDati" />
+              <span>Compila i dati anagrafici per un modulo precompilato</span>
+            </label>
+            <p class="block-hint">Se non attivi questa opzione, i campi anagrafici restano vuoti da compilare a mano dopo la stampa.</p>
+
+            <div class="anagrafica" id="anagraficaFields" hidden>
+              <div class="grid-2">
+                <label class="field">
+                  <span>Cognome</span>
+                  <input type="text" name="cognome" id="cognome" maxlength="80" autocomplete="family-name" />
+                </label>
+                <label class="field">
+                  <span>Nome</span>
+                  <input type="text" name="nome" id="nome" maxlength="80" autocomplete="given-name" />
+                </label>
+              </div>
+
+              <div class="grid-2">
+                <label class="field">
+                  <span>Nato/a a</span>
+                  <input type="text" name="natoA" id="natoA" maxlength="80" />
+                </label>
+                <label class="field">
+                  <span>Provincia di nascita</span>
+                  <input type="text" name="provNascita" id="provNascita" maxlength="2" placeholder="TA" class="input-short" />
+                </label>
+              </div>
+
+              <div class="grid-2">
+                <label class="field">
+                  <span>Data di nascita</span>
+                  <input type="date" name="dataNascita" id="dataNascita" />
+                </label>
+                <label class="field">
+                  <span>Codice fiscale</span>
+                  <input type="text" name="codiceFiscale" id="codiceFiscale" maxlength="16" class="uppercase" autocomplete="off" />
+                </label>
+              </div>
+
+              <div class="field">
+                <span>Cittadinanza</span>
+                <div class="radio-row">
+                  <label class="radio"><input type="radio" name="cittadinanza" value="italiana" checked /> Italiana</label>
+                  <label class="radio"><input type="radio" name="cittadinanza" value="ue" /> Altro Stato UE</label>
+                </div>
+                <input type="text" name="statoUe" id="statoUe" maxlength="60" placeholder="Indicare lo Stato UE" hidden />
+              </div>
+
+              <div class="grid-3">
+                <label class="field">
+                  <span>Comune di residenza</span>
+                  <input type="text" name="comuneResidenza" id="comuneResidenza" maxlength="80" />
+                </label>
+                <label class="field">
+                  <span>Prov.</span>
+                  <input type="text" name="provResidenza" id="provResidenza" maxlength="2" class="input-short" />
+                </label>
+                <label class="field">
+                  <span>C.A.P.</span>
+                  <input type="text" name="cap" id="cap" maxlength="5" inputmode="numeric" />
+                </label>
+              </div>
+
+              <div class="grid-2">
+                <label class="field">
+                  <span>Via / Piazza</span>
+                  <input type="text" name="indirizzo" id="indirizzo" maxlength="120" autocomplete="street-address" />
+                </label>
+                <label class="field">
+                  <span>N.</span>
+                  <input type="text" name="civico" id="civico" maxlength="10" class="input-short" />
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Domicilio effettivo (se diverso)</span>
+                <input type="text" name="domicilio" id="domicilio" maxlength="160" />
+              </label>
+
+              <div class="grid-2">
+                <label class="field">
+                  <span>Telefono / Cellulare</span>
+                  <input type="tel" name="telefono" id="telefono" maxlength="30" autocomplete="tel" />
+                </label>
+                <label class="field">
+                  <span>E-mail / PEC</span>
+                  <input type="email" name="email" id="email" maxlength="120" autocomplete="email" />
+                </label>
+              </div>
+
+              <div class="grid-2">
+                <label class="field">
+                  <span>Iscrizione liste elettorali · Comune</span>
+                  <input type="text" name="comuneListe" id="comuneListe" maxlength="80" />
+                </label>
+                <label class="field">
+                  <span>Prov.</span>
+                  <input type="text" name="provListe" id="provListe" maxlength="2" class="input-short" />
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Luogo e data di firma</span>
+                <input type="date" name="dataFirma" id="dataFirma" />
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="composer-actions">
+            <button type="button" class="btn btn-primary" id="btn-genera-pdf">Scarica PDF</button>
+            <button type="reset" class="btn btn-ghost" id="btn-reset">Svuota campi</button>
+          </div>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="preview-column" id="anteprima">
+          <div class="preview-toolbar">
+            <h2>Anteprima modulo</h2>
+            <div class="page-switch" role="tablist" aria-label="Pagine modulo">
+              <button type="button" class="page-tab is-active" data-page="1" role="tab" aria-selected="true">Fronte</button>
+              <button type="button" class="page-tab" data-page="2" role="tab" aria-selected="false">Retro</button>
+            </div>
+          </div>
+          <div class="preview-stage">
+            <div class="preview-scaler" id="previewScaler">
+              <div id="moduloRoot" class="modulo-root" aria-hidden="false">
+                <!-- Pagina 1 -->
+                <article class="a4-page page-front is-visible" data-page="1">
+                  <header class="mod-header">
+                    <div class="logo-slot" aria-label="Spazio logo lista">
+                      <img class="logo-img" id="mLogo1" alt="" hidden />
+                    </div>
+                    <div class="mod-titles">
+                      <p class="mod-kicker">ELEZIONI AMMINISTRATIVE – COMUNE DI GROTTAGLIE (TA)</p>
+                      <h3>MODULO DI PRE-ADESIONE E DISPONIBILITÀ ALLA CANDIDATURA</h3>
+                    </div>
+                  </header>
+
+                  <div class="mod-line">
+                    <span>Lista Civica / Movimento Politico:</span>
+                    <strong class="fill" id="mNomeLista1"></strong>
+                  </div>
+                  <div class="mod-line">
+                    <span>Candidato/a Sindaco collegato/a:</span>
+                    <strong class="fill" id="mSindaco"></strong>
+                  </div>
+
+                  <h4 class="mod-section">Sezione 1: Dati Anagrafici e Contatti del/della Candidato/a</h4>
+                  <div class="mod-grid">
+                    <div class="mod-line"><span>Cognome:</span><strong class="fill" id="mCognome"></strong></div>
+                    <div class="mod-line"><span>Nome:</span><strong class="fill" id="mNome"></strong></div>
+                    <div class="mod-line"><span>Nato/a a:</span><strong class="fill" id="mNatoA"></strong><span class="inline-label"> (Prov.</span><strong class="fill fill-xs" id="mProvNascita"></strong><span>)</span></div>
+                    <div class="mod-line"><span>Data di nascita:</span><strong class="fill" id="mDataNascita"></strong></div>
+                    <div class="mod-line"><span>Codice Fiscale:</span><strong class="fill" id="mCF"></strong></div>
+                    <div class="mod-line cittadinanza-line">
+                      <span>Cittadinanza:</span>
+                      <span class="check" id="mCitIt">☐</span> Italiana
+                      <span class="check" id="mCitUe">☐</span> Altro Stato UE:
+                      <strong class="fill fill-sm" id="mStatoUe"></strong>
+                    </div>
+                    <div class="mod-line"><span>Comune di residenza:</span><strong class="fill" id="mComuneRes"></strong><span class="inline-label"> (Prov.</span><strong class="fill fill-xs" id="mProvRes"></strong><span>)</span></div>
+                    <div class="mod-line"><span>C.A.P.:</span><strong class="fill fill-sm" id="mCap"></strong></div>
+                    <div class="mod-line"><span>Indirizzo: Via/Piazza</span><strong class="fill" id="mIndirizzo"></strong><span class="inline-label"> n.</span><strong class="fill fill-xs" id="mCivico"></strong></div>
+                    <div class="mod-line"><span>Domicilio effettivo (se diverso):</span><strong class="fill" id="mDomicilio"></strong></div>
+                    <div class="mod-line"><span>Telefono / Cellulare:</span><strong class="fill" id="mTelefono"></strong></div>
+                    <div class="mod-line"><span>E-mail / PEC:</span><strong class="fill" id="mEmail"></strong></div>
+                    <div class="mod-line full"><span>Iscrizione liste elettorali: Comune di</span><strong class="fill" id="mComuneListe"></strong><span class="inline-label"> (Prov.</span><strong class="fill fill-xs" id="mProvListe"></strong><span>)</span></div>
+                  </div>
+
+                  <h4 class="mod-section">Sezione 2: Manifestazione di Disponibilità e Dichiarazione Sostitutiva di Certificazione</h4>
+                  <p class="mod-sub">(resa ai sensi degli artt. 46 e 47 del D.P.R. 28 dicembre 2000, n. 445)</p>
+                  <p class="mod-body">Il/La sottoscritto/a manifesta la propria disponibilità a candidarsi alla carica di Consigliere Comunale per il Comune di Grottaglie nella lista sopra indicata e, consapevole delle sanzioni penali previste dall’art. 76 del D.P.R. 445/2000 in caso di dichiarazioni mendaci, dichiara sotto la propria responsabilità:</p>
+                  <ul class="mod-list">
+                    <li><strong>Elettorato passivo (art. 55 D.Lgs. 267/2000):</strong> Di essere elettore/elettrice di un Comune della Repubblica Italiana (o cittadino/a dell’Unione Europea iscritto/a nelle liste elettorali aggiunte ai sensi del D.Lgs. 197/1996) e di aver compiuto (o compiere entro il giorno fissato per le elezioni) il 18° anno di età.</li>
+                    <li><strong>Assenza di cause di incandidabilità (artt. 10 e 12 D.Lgs. 235/2012 – “Legge Severino”):</strong> Di non trovarsi in alcuna delle condizioni ostative alla candidatura previste dall’art. 10, comma 1, del D.Lgs. 235/2012 (condanne definitive per delitti contro la Pubblica Amministrazione, reati di criminalità organizzata o delitti non colposi con pena superiore a 2 anni).</li>
+                    <li><strong>Ineleggibilità e Incompatibilità (artt. 60, 63 e 65 D.Lgs. 267/2000 - TUEL):</strong> Di non trovarsi in alcuna causa di ineleggibilità o incompatibilità ostative alla carica, oppure di impegnarsi formalmente a rimuovere qualsiasi causa ostativa entro i termini prescritti dalla normativa vigente.</li>
+                    <li><strong>Esclusività della candidatura (art. 56 D.Lgs. 267/2000):</strong> Di non aver accettato la candidatura in altre liste per la medesima elezione nel Comune di Grottaglie, di non essere consigliere in carica in altro Comune e di non candidarsi contemporaneamente in più di due Comuni nella stessa data.</li>
+                    <li><strong>Obblighi di trasparenza (art. 1, comma 14, L. 9 gennaio 2019, n. 3 – “Spazzacorrotti”):</strong> Di essere a conoscenza che, avendo Grottaglie una popolazione superiore a 15.000 abitanti, per l’ammissione formale della lista è obbligatorio produrre il casellario giudiziale (rilasciato non oltre 90 giorni prima del voto) e il proprio curriculum vitae per la pubblicazione su internet.</li>
+                  </ul>
+                  <p class="page-footer">Pagina 1 di 2 · Fronte</p>
+                </article>
+
+                <!-- Pagina 2 -->
+                <article class="a4-page page-back" data-page="2">
+                  <header class="mod-header mod-header-back">
+                    <div class="logo-slot logo-slot-sm" aria-label="Spazio logo lista">
+                      <img class="logo-img" id="mLogo2" alt="" hidden />
+                    </div>
+                    <p class="mod-back-title">Modulo di Pre-Adesione – Elezioni Amministrative Comune di Grottaglie (TA) – Lista: <strong id="mNomeLista2"></strong> (RETRO)</p>
+                  </header>
+
+                  <h4 class="mod-section">Sezione 3: Informativa e Consenso al Trattamento dei Dati Personali (Art. 13 Reg. UE 2016/679 - GDPR)</h4>
+                  <p class="mod-body">I dati personali raccolti con il presente modulo, inclusi quelli appartenenti a categorie particolari (opinioni politiche e dati giudiziari ai sensi degli artt. 9 e 10 del Reg. UE 2016/679), sono trattati dal Comitato Promotore / Movimento politico esclusivamente per le finalità connesse alla verifica dei requisiti di legge, alla formazione della lista elettorale per il Comune di Grottaglie, alla richiesta dei certificati elettorali e giudiziali e agli adempimenti previsti dalla normativa elettorale e sulla trasparenza (L. 3/2019). I dati non saranno ceduti a terzi estranei al procedimento elettorale e saranno conservati per il tempo strettamente necessario alle operazioni elettorali.</p>
+                  <p class="mod-body">Il/La sottoscritto/a dichiara di aver letto l’informativa e presta il proprio consenso al trattamento dei dati personali e particolari per le finalità sopra indicate.</p>
+
+                  <h4 class="mod-section">Ambito di Sottoscrizione</h4>
+                  <table class="mod-table">
+                    <thead>
+                      <tr>
+                        <th>Ambito di Sottoscrizione</th>
+                        <th>Riferimento Temporale e Firma Autografa</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Consenso Privacy (GDPR):</strong> Autorizzazione al trattamento dei dati anagrafici e particolari per i fini elettorali.</td>
+                        <td>
+                          <div class="sign-block">Luogo e data: Grottaglie, <strong class="fill fill-date" id="mDataFirma1"></strong></div>
+                          <div class="sign-block">Firma per consenso: _______________________________</div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><strong>Sottoscrizione Modulo e Autodichiarazione:</strong> Conferma della pre-adesione e delle dichiarazioni sostitutive rese.</td>
+                        <td>
+                          <div class="sign-block">Luogo e data: Grottaglie, <strong class="fill fill-date" id="mDataFirma2"></strong></div>
+                          <div class="sign-block">Firma del/della pre-aderente: _________________________</div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <h4 class="mod-section">Allegati e Note Giuridico-Organizzative</h4>
+                  <div class="mod-note-box">
+                    <p><strong>DOCUMENTAZIONE DA ALLEGARE:</strong> Fotocopia fronte/retro di un documento di identità in corso di validità.</p>
+                    <p><strong>NOTA LEGALE:</strong> Il presente modulo ha valore organizzativo interno e di consenso privacy. Per la presentazione ufficiale della lista in Comune dovrà essere successivamente sottoscritto il modello ministeriale (Allegato 7) con firma autenticata da un pubblico ufficiale abilitato.</p>
+                  </div>
+                  <p class="page-footer">Pagina 2 di 2 · Retro</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Servizio di compilazione locale per liste elettorali · Comune di Grottaglie (TA)</p>
+      <p>Il modulo generato non sostituisce gli adempimenti ufficiali previsti dalla normativa elettorale.</p>
+    </div>
+  </footer>
+
+  <!-- Area nascosta usata solo per l’esportazione PDF a piena risoluzione -->
+  <div id="pdfCapture" class="pdf-capture" aria-hidden="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

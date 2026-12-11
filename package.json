@@ -1,0 +1,11 @@
+{
+  "name": "modulo-preadesione-grottaglie-2027",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Generatore PDF modulo di pre-adesione liste elettorali - Comune di Grottaglie",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "deploy:netlify": "npx --yes netlify-cli deploy --dir=. --prod",
+    "deploy:vercel": "npx --yes vercel --prod"
+  }
+}
