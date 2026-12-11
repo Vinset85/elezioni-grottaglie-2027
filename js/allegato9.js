@@ -652,7 +652,8 @@
     const clone = source.cloneNode(true);
     $$(".a4-page", clone).forEach((page) => {
       page.classList.add("is-visible");
-      page.style.display = "block";
+      page.style.display = "flex";
+      page.style.flexDirection = "column";
     });
     pdfCapture.appendChild(clone);
     await waitForImages(pdfCapture);
