@@ -2,6 +2,9 @@
 
 Pagina web per generare il **modulo di pre-adesione** delle liste elettorali per le Amministrative del Comune di Grottaglie (TA).
 
+**Sito online:** https://vinset85.github.io/elezioni-grottaglie-2027/  
+**Repository:** https://github.com/Vinset85/elezioni-grottaglie-2027
+
 ## Cosa fa
 
 - Nome lista obbligatorio (compila tutti gli spazi previsti)
