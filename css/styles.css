@@ -388,8 +388,13 @@ body {
 .field-meta {
   display: grid;
   gap: 0.15rem;
-  min-height: 2.55rem;
+  min-height: 2.7rem;
   align-content: start;
+}
+
+.grid-2 > .field .field-meta,
+.grid-3 > .field .field-meta {
+  min-height: 3.55rem;
 }
 
 .field-msg {
