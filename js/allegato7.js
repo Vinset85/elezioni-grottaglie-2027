@@ -1,8 +1,8 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "allegato7-grottaglie-bozza-v1";
-  const GROTTAGLIE_CONSIGLIERI = 16;
+  const STORAGE_KEY = "allegato7-grottaglie-bozza-v2";
+  const GROTTAGLIE_CONSIGLIERI = 24;
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -69,9 +69,10 @@
   }
 
   function fullName(d) {
-    const parts = [d.cognome, d.nome].filter(Boolean);
+    // Nota (1) Allegato 7: nome, cognome; eventuali cognome del marito
+    const parts = [d.nome, d.cognome].filter(Boolean);
     let name = parts.join(" ");
-    if (d.cognomeConiuge) name = `${name} coniugato/a ${d.cognomeConiuge}`.trim();
+    if (d.cognomeConiuge) name = `${name} coniugata/vedova ${d.cognomeConiuge}`.trim();
     return name;
   }
 
@@ -114,9 +115,11 @@
     const nomeLista = blank(data.get("nomeLista"));
     const tipoDoc = blank(data.get("tipoDocumento"));
     const tipoDocAltro = blank(data.get("tipoDocumentoAltro"));
+    // Sempre 24: valore di legge per Grottaglie (pop. legale 30.869)
+    if ($("#nConsiglieri")) $("#nConsiglieri").value = String(GROTTAGLIE_CONSIGLIERI);
     return {
       nomeLista,
-      nConsiglieri: blank(data.get("nConsiglieri")),
+      nConsiglieri: String(GROTTAGLIE_CONSIGLIERI),
       dataElezione: blank(data.get("dataElezione")),
       precompila: precompila.checked,
       cognome: blank(data.get("cognome")),
@@ -165,10 +168,12 @@
     if (!d.nConsiglieri || !Number.isInteger(n) || n < 1 || n > 60) {
       errors.push({ id: "nConsiglieri", message: "Inserisci un numero intero tra 1 e 60." });
     } else if (n !== GROTTAGLIE_CONSIGLIERI) {
-      warnings.push({
+      errors.push({
         id: "nConsiglieri",
-        message: `Per Grottaglie il valore atteso è ${GROTTAGLIE_CONSIGLIERI} (fascia 10.001–30.000 abitanti).`,
+        message: `Per Grottaglie devono essere ${GROTTAGLIE_CONSIGLIERI} consiglieri (popolazione legale > 30.000).`,
       });
+      // ripristina valore corretto
+      $("#nConsiglieri").value = String(GROTTAGLIE_CONSIGLIERI);
     } else {
       setFieldState("nConsiglieri", "ok");
     }
@@ -428,7 +433,8 @@
     };
 
     assign("nomeLista", data.nomeLista);
-    assign("nConsiglieri", data.nConsiglieri || GROTTAGLIE_CONSIGLIERI);
+    // Sempre 24 per Grottaglie (eventuali bozze con 16 vengono corrette)
+    assign("nConsiglieri", GROTTAGLIE_CONSIGLIERI);
     assign("dataElezione", data.dataElezione);
     assign("cognome", data.cognome);
     assign("nome", data.nome);

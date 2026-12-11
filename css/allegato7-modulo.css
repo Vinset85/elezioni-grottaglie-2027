@@ -70,13 +70,22 @@
 }
 
 .a7-contrassegno {
+  margin: 0 0 3.5mm;
+  padding: 2.2mm 2.5mm 2.8mm;
+  border: 0.8pt solid #222;
+}
+
+.a7-contrassegno-label {
+  margin: 0 0 1.8mm;
+  font-size: 8.2pt;
+  font-weight: 600;
+}
+
+.a7-contrassegno-row {
   display: grid;
   grid-template-columns: 28mm 1fr;
-  gap: 4mm;
+  gap: 3.5mm;
   align-items: center;
-  margin-bottom: 3.5mm;
-  padding: 2.5mm;
-  border: 0.8pt solid #222;
 }
 
 .logo-slot-a7 {
@@ -84,17 +93,38 @@
   height: 28mm;
 }
 
-.a7-contrassegno-meta {
-  display: grid;
-  gap: 1.5mm;
-  min-width: 0;
+.a7-lista-fill {
+  align-self: end;
+  min-height: 8mm;
 }
 
-.a7-label {
-  font-size: 7.5pt;
+.a7-head-plain {
+  margin-bottom: 3mm;
+}
+
+.a7-kicker-sm {
+  margin-bottom: 1.2mm !important;
+}
+
+.a7-lista-back {
+  margin: 0;
+  font-size: 8.5pt;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+}
+
+.fill-wide {
+  min-width: 48mm;
+}
+
+.fill-place {
+  min-width: 22mm;
+  text-align: center;
+}
+
+.field input[readonly] {
+  background: #f0ebe1;
+  color: var(--ink);
+  cursor: default;
 }
 
 .a7-body {

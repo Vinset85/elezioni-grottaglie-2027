@@ -305,6 +305,11 @@ body {
   font-style: normal;
 }
 
+.field input[readonly] {
+  background: #f0ebe1;
+  cursor: default;
+}
+
 .field input[type="text"],
 .field input[type="email"],
 .field input[type="tel"],

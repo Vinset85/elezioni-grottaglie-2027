@@ -72,12 +72,13 @@
             <div class="grid-2">
               <label class="field">
                 <span>N. consiglieri da eleggere</span>
-                <input type="number" name="nConsiglieri" id="nConsiglieri" min="1" max="60" step="1" value="16" inputmode="numeric" />
+                <input type="number" name="nConsiglieri" id="nConsiglieri" value="24" readonly tabindex="-1" aria-readonly="true" />
+                <span class="field-hint">Fissato a 24 per Grottaglie (popolazione legale Censimento 2021: 30.869 ab.).</span>
                 <span class="field-msg" data-error-for="nConsiglieri" hidden></span>
               </label>
               <label class="field">
                 <span>Data elezione</span>
-                <input type="text" name="dataElezione" id="dataElezione" maxlength="40" placeholder="Es. maggio 2027" />
+                <input type="text" name="dataElezione" id="dataElezione" maxlength="40" placeholder="Es. ……… 2027" />
                 <span class="field-msg" data-error-for="dataElezione" hidden></span>
               </label>
             </div>
@@ -220,31 +221,34 @@
           <div class="preview-stage">
             <div class="preview-scaler" id="previewScaler">
               <div id="moduloRoot" class="modulo-root">
-                <!-- Pagina 1 -->
+                <!-- Pagina 1 — dichiarazione di accettazione (testo Allegato 7) -->
                 <article class="a4-page page-front is-visible a7-page" data-page="1">
                   <header class="a7-head">
                     <p class="a7-allegato">ALLEGATO 7</p>
-                    <p class="a7-kicker">Elezione del sindaco e del consiglio comunale in tutti i comuni</p>
-                    <h3>Modello di dichiarazione di accettazione della candidatura alla carica di consigliere comunale contenente anche la dichiarazione sostitutiva del candidato medesimo in cui si attesta l’insussistenza delle condizioni di incandidabilità</h3>
-                    <p class="a7-refs">Articolo 28, quarto e settimo comma, e articolo 32, sesto e settimo comma, n. 2), del testo unico di cui al d.P.R. 16 maggio 1960, n. 570 · Articoli 10 e 12 del d.lgs. 31 dicembre 2012, n. 235 · Articoli 143, comma 11, e 248, comma 5, del d.lgs. 18 agosto 2000, n. 267</p>
+                    <p class="a7-kicker">Elezione del sindaco e del consiglio comunale<br />in tutti i comuni</p>
+                    <h3>MODELLO DI DICHIARAZIONE DI ACCETTAZIONE DELLA CANDIDATURA ALLA CARICA DI CONSIGLIERE COMUNALE CONTENENTE ANCHE LA DICHIARAZIONE SOSTITUTIVA DEL CANDIDATO MEDESIMO IN CUI SI ATTESTA L’INSUSSISTENZA DELLE CONDIZIONI DI INCANDIDABILITÀ</h3>
+                    <p class="a7-refs">Articolo 28, quarto e settimo comma, e articolo 32, sesto e settimo comma, numero 2), del testo unico di cui al d.P.R. 16 maggio 1960, n. 570<br />Articoli 10 e 12 del d.lgs. 31 dicembre 2012, n. 235<br />Articoli 143, comma 11, e 248, comma 5, del d.lgs. 18 agosto 2000, n. 267</p>
                   </header>
 
+                  <p class="a7-body">
+                    Il sottoscritto <strong class="fill fill-inline fill-wide" id="mAnagrafica"></strong><sup>(1)</sup>,
+                    nato a <strong class="fill fill-inline" id="mNatoA"></strong>
+                    il <strong class="fill fill-inline" id="mDataNascita"></strong>,
+                    dichiara di accettare la candidatura alla carica di consigliere comunale nella
+                  </p>
+
                   <div class="a7-contrassegno">
-                    <div class="logo-slot logo-slot-a7" aria-label="Spazio contrassegno">
-                      <img class="logo-img" id="mLogo1" alt="" hidden />
-                    </div>
-                    <div class="a7-contrassegno-meta">
-                      <span class="a7-label">Lista recante il contrassegno</span>
-                      <strong class="fill" id="mNomeLista1"></strong>
+                    <p class="a7-contrassegno-label">lista recante il contrassegno</p>
+                    <div class="a7-contrassegno-row">
+                      <div class="logo-slot logo-slot-a7" aria-label="Spazio contrassegno">
+                        <img class="logo-img" id="mLogo1" alt="" hidden />
+                      </div>
+                      <strong class="fill a7-lista-fill" id="mNomeLista1"></strong>
                     </div>
                   </div>
 
                   <p class="a7-body">
-                    Il/La sottoscritto/a <strong class="fill fill-inline" id="mAnagrafica"></strong><sup>(1)</sup>,
-                    nato/a a <strong class="fill fill-inline" id="mNatoA"></strong>
-                    il <strong class="fill fill-inline" id="mDataNascita"></strong>,
-                    dichiara di accettare la candidatura alla carica di consigliere comunale nella lista recante il contrassegno sopra indicato,
-                    per l’elezione del sindaco e di n. <strong class="fill fill-inline fill-num" id="mNConsiglieri"></strong>
+                    per l’elezione del sindaco e di n. <strong class="fill fill-inline fill-num" id="mNConsiglieri">24</strong>
                     consiglieri per il Comune di <strong class="fill fill-inline" id="mComune">Grottaglie</strong>
                     che si svolgerà il <strong class="fill fill-inline" id="mDataElezione"></strong>.
                   </p>
@@ -258,77 +262,67 @@
                   </ul>
 
                   <p class="a7-body">
-                    Il sottoscritto dichiara inoltre di non aver accettato la candidatura a consigliere per altre liste per l’elezione del medesimo consiglio comunale, di non essersi presentato candidato in altri comuni oltre che in quello di <strong class="fill fill-inline" id="mAltroComune"></strong><sup>(2)</sup>, e di non essere consigliere in carica di altro Comune<sup>(3)</sup>.
+                    Il sottoscritto dichiara inoltre di non aver accettato la candidatura a consigliere per altre liste per l’elezione del medesimo consiglio comunale, di non essersi presentato candidato in altri comuni oltre che in quello di <strong class="fill fill-inline" id="mAltroComune"></strong><sup>(2)</sup>,
+                    e di non essere consigliere in carica di altro Comune<sup>(3)</sup>.
                   </p>
 
                   <div class="a7-sign">
-                    <p>Grottaglie, addì <strong class="fill fill-date" id="mDataFirma1"></strong></p>
+                    <p><strong class="fill fill-inline fill-place" id="mLuogoFirma1">Grottaglie</strong>, addì <strong class="fill fill-date" id="mDataFirma1"></strong></p>
                     <p class="a7-sign-line">Firma del candidato alla carica di consigliere comunale ________________________________</p>
                   </div>
 
                   <div class="a7-notes">
                     <p><sup>(1)</sup> Indicare il nome, il cognome, il luogo e la data di nascita del candidato alla carica di consigliere comunale; le donne coniugate o vedove possono aggiungere anche il cognome del marito.</p>
-                    <p><sup>(2)</sup> Se l’interessato si sia presentato quale candidato in un altro comune e se le elezioni avvengano nella stessa data. Art. 56, comma 1, primo periodo, d.lgs. 267/2000.</p>
-                    <p><sup>(3)</sup> Art. 56, comma 1, secondo periodo, d.lgs. 18 agosto 2000, n. 267.</p>
+                    <p><sup>(2)</sup> Se l’interessato si sia presentato quale candidato in un altro comune e se le elezioni avvengono nella stessa data. ￫ Articolo 56, comma 1, primo periodo, del d.lgs. 18 agosto 2000, n. 267.</p>
+                    <p><sup>(3)</sup> Articolo 56, comma 1, secondo periodo, del d.lgs. 18 agosto 2000, n. 267.</p>
                   </div>
-                  <p class="page-footer">Allegato 7 · Pagina 1 di 2 · Fronte</p>
                 </article>
 
-                <!-- Pagina 2 -->
+                <!-- Pagina 2 — autenticazione + parte facoltativa -->
                 <article class="a4-page page-back a7-page" data-page="2">
-                  <header class="a7-head a7-head-back">
-                    <div class="logo-slot logo-slot-sm" aria-label="Spazio logo lista">
-                      <img class="logo-img" id="mLogo2" alt="" hidden />
-                    </div>
-                    <div>
-                      <p class="a7-allegato">ALLEGATO 7 · RETRO</p>
-                      <p class="a7-back-title">Comune di Grottaglie (TA) — Lista: <strong id="mNomeLista2"></strong></p>
-                    </div>
+                  <header class="a7-head a7-head-plain">
+                    <p class="a7-allegato">ALLEGATO 7</p>
+                    <p class="a7-kicker a7-kicker-sm">Elezione del sindaco e del consiglio comunale in tutti i comuni — prosecuzione</p>
+                    <p class="a7-lista-back">Lista: <strong id="mNomeLista2"></strong></p>
                   </header>
 
-                  <h4 class="a7-section">Autenticazione della firma del candidato alla carica di consigliere comunale</h4>
+                  <h4 class="a7-section">AUTENTICAZIONE DELLA FIRMA DEL CANDIDATO ALLA CARICA DI CONSIGLIERE COMUNALE</h4>
                   <p class="a7-body">
                     A norma dell’articolo 21, comma 2, del d.P.R. 28 dicembre 2000, n. 445, certifico che è vera e autentica la firma apposta in mia presenza alla sopra estesa dichiarazione di accettazione della candidatura dal
-                    sig./sig.ra <strong class="fill fill-inline" id="mAuthNome"></strong>,
-                    nato/a a <strong class="fill fill-inline" id="mAuthNatoA"></strong>
+                    sig. <strong class="fill fill-inline fill-wide" id="mAuthNome"></strong>,
+                    nato a <strong class="fill fill-inline" id="mAuthNatoA"></strong>
                     il <strong class="fill fill-inline" id="mAuthDataNascita"></strong>,
-                    domiciliato/a in <strong class="fill fill-inline" id="mAuthDomicilio"></strong>,
-                    da me identificato/a con il seguente documento: <strong class="fill fill-inline" id="mAuthDoc"></strong>
+                    domiciliato in <strong class="fill fill-inline fill-wide" id="mAuthDomicilio"></strong>,
+                    da me identificato con il seguente documento: <strong class="fill fill-inline" id="mAuthDoc"></strong>
                     n. <strong class="fill fill-inline" id="mAuthDocN"></strong>.
                   </p>
                   <p class="a7-body">Il sottoscrittore è stato preventivamente ammonito sulla responsabilità penale nella quale può incorrere in caso di dichiarazione mendace.</p>
 
                   <div class="a7-sign">
-                    <p>Grottaglie, addì <strong class="fill fill-date" id="mDataFirma2"></strong></p>
+                    <p><strong class="fill fill-inline fill-place" id="mLuogoFirma2">Grottaglie</strong>, addì <strong class="fill fill-date" id="mDataFirma2"></strong></p>
                     <div class="a7-auth-box">
-                      <p>Firma leggibile (nome e cognome per esteso) e qualifica del pubblico ufficiale che procede all’autenticazione<sup>(4)</sup></p>
                       <p class="a7-sign-line">_______________________________________________</p>
+                      <p>Firma leggibile (nome e cognome per esteso) e qualifica del pubblico ufficiale che procede all’autenticazione<sup>(4)</sup></p>
                       <p class="a7-timbro">Timbro</p>
                     </div>
                   </div>
-                  <p class="a7-notes"><sup>(4)</sup> L’autenticazione della firma deve essere effettuata da una delle persone e secondo le modalità indicate dall’art. 14 della legge 21 marzo 1990, n. 53 e successive modificazioni.</p>
+                  <p class="a7-notes"><sup>(4)</sup> L’autenticazione della firma deve essere effettuata da una delle persone e secondo le modalità indicate nel paragrafo 1.3.3 e nel riquadro 7 delle istruzioni ministeriali (art. 14 della legge 21 marzo 1990, n. 53 e successive modificazioni).</p>
 
                   <div id="parteFacoltativaBlock" class="a7-facoltativa">
-                    <h4 class="a7-section">Parte facoltativa della dichiarazione di accettazione della candidatura</h4>
+                    <h4 class="a7-section">PARTE FACOLTATIVA<sup>(5)</sup><br />DELLA DICHIARAZIONE DI ACCETTAZIONE DELLA CANDIDATURA</h4>
                     <p class="a7-body">
-                      Il/La sottoscritto/a <strong class="fill fill-inline" id="mDelegaNome"></strong>, ai sensi dell’articolo 1, comma 14, secondo periodo, della legge 9 gennaio 2019, n. 3, come modificato dall’articolo 38-bis, comma 7, lettera a), del decreto-legge 31 maggio 2021, n. 77, convertito, con modificazioni, dalla legge 29 luglio 2021, n. 108,
+                      Il sottoscritto <strong class="fill fill-inline fill-wide" id="mDelegaNome"></strong>, ai sensi dell’articolo 1, comma 14, secondo periodo, della legge 9 gennaio 2019, n. 3, come modificato dall’articolo 38-bis, comma 7, lettera a), del decreto-legge 31 maggio 2021, n. 77, convertito, con modificazioni, dalla legge 29 luglio 2021, n. 108,
                     </p>
                     <p class="a7-consent">ESPRIME IL PROPRIO CONSENSO E DELEGA</p>
                     <p class="a7-body">
-                      il rappresentante legale del partito / movimento politico <strong class="fill fill-inline" id="mDelegato"></strong>,
-                      o persona da lui delegata, alla richiesta e al ritiro del certificato del casellario giudiziale, di cui all’articolo 24 del testo unico di cui al d.P.R. 14 novembre 2002, n. 313, riferito alla propria persona.
+                      il rappresentante legale del partito / movimento politico <strong class="fill fill-inline fill-wide" id="mDelegato"></strong>,
+                      o persona da lui delegata, alla richiesta e al ritiro del certificato del casellario giudiziale, di cui all’articolo 24 del testo unico delle disposizioni legislative e regolamentari in materia di casellario giudiziale, di casellario giudiziale europeo, di anagrafe delle sanzioni amministrative dipendenti da reato e dei relativi carichi pendenti, di cui al d.P.R. 14 novembre 2002, n. 313, riferito alla propria persona.
                     </p>
                     <div class="a7-sign">
-                      <p>Grottaglie, addì <strong class="fill fill-date" id="mDataFirma3"></strong></p>
-                      <p class="a7-sign-line">Firma del candidato ________________________________</p>
+                      <p class="a7-sign-line">Firma del candidato alla carica di consigliere comunale ________________________________</p>
                     </div>
-                    <p class="a7-notes"><sup>(5)</sup> Tale parte facoltativa può essere compilata soltanto dai candidati a consigliere comunale nei comuni con popolazione superiore a 15.000 abitanti.</p>
+                    <p class="a7-notes"><sup>(5)</sup> TALE PARTE FACOLTATIVA PUÒ ESSERE COMPILATA SOLTANTO DAI CANDIDATI ALLA CARICA DI CONSIGLIERE COMUNALE NEI COMUNI CON POPOLAZIONE SUPERIORE A 15.000 ABITANTI. ￫ Articolo 1, comma 14, secondo periodo, della legge 9 gennaio 2019, n. 3, come sostituito dall’articolo 38-bis, comma 7, lettera a), del decreto-legge 31 maggio 2021, n. 77, convertito, con modificazioni, dalla legge 29 luglio 2021, n. 108.</p>
                   </div>
-
-                  <div class="a7-legal-box">
-                    <p><strong>Avvertenza:</strong> il presente modello riproduce il contenuto dell’Allegato 7 delle istruzioni ministeriali per la presentazione e l’ammissione delle candidature. Ha valore solo dopo firma autografa e autenticazione da parte di soggetto abilitato. Non sostituisce eventuali aggiornamenti ufficiali del Ministero dell’Interno.</p>
-                  </div>
-                  <p class="page-footer">Allegato 7 · Pagina 2 di 2 · Retro</p>
                 </article>
               </div>
             </div>
@@ -340,7 +334,8 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>Allegato 7 · Accettazione candidatura consigliere comunale · Comune di Grottaglie (TA)</p>
+      <p>Allegato 7 · Accettazione candidatura consigliere comunale · Comune di Grottaglie (TA) · 24 consiglieri</p>
+      <p>Testo conforme al modello ministeriale (istruzioni candidature). Valido solo con firma autografa autenticata.</p>
       <p><a href="index.html" class="footer-link">Torna al modulo di pre-adesione</a></p>
     </div>
   </footer>
