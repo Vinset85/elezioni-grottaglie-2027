@@ -81,6 +81,23 @@
     return name;
   }
 
+  function sanitizeFilenamePart(value, maxLen = 80) {
+    return blank(value)
+      .replace(/[\/\\:\*\?"<>\|]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, maxLen);
+  }
+
+  function buildPdfFilename(d) {
+    const lista = sanitizeFilenamePart(d.nomeLista) || "Lista";
+    const candidato = sanitizeFilenamePart([d.cognome, d.nome].filter(Boolean).join(" "));
+    const base = candidato
+      ? `Allegato 9 - ${lista} - ${candidato}`
+      : `Allegato 9 - ${lista}`;
+    return `${base}.pdf`;
+  }
+
   function setFieldState(id, state, message = "") {
     const input = document.getElementById(id);
     const msg = document.querySelector(`[data-error-for="${id}"]`);
@@ -664,12 +681,7 @@
         pdf.addImage(img, "JPEG", 0, 0, 210, 297, undefined, "FAST");
       }
 
-      const safeName = d.nomeLista
-        .toLowerCase()
-        .replace(/[^a-z0-9àèéìòù]+/gi, "-")
-        .replace(/^-|-$/g, "")
-        .slice(0, 48);
-      const filename = `allegato-9-${safeName || "lista"}.pdf`;
+      const filename = buildPdfFilename(d);
       pdf.save(filename);
       saveDraft();
       setStatus(`PDF scaricato: ${filename}`, "is-ok");
