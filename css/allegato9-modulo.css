@@ -19,12 +19,45 @@
 }
 
 .a7-page {
-  font-size: 8.8pt;
+  flex-direction: column;
+  font-size: 8.9pt;
+  padding-bottom: 12mm;
+  box-sizing: border-box;
+}
+
+.preview-scaler .a4-page.is-visible.a7-page,
+.pdf-capture .a4-page.a7-page {
+  display: flex !important;
+  flex-direction: column;
+}
+
+.a7-sheet {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.a7-sheet-main {
+  flex: 0 1 auto;
+}
+
+.a7-sheet-auth {
+  margin-top: auto;
+  padding-top: 2mm;
+}
+
+.a7-page .page-footer {
+  border-top: 0.5pt solid #bbb;
+  padding-top: 1.6mm;
+  color: #555;
+  font-size: 7pt;
+  letter-spacing: 0.01em;
 }
 
 .a7-head {
-  margin-bottom: 3mm;
-  padding-bottom: 2.2mm;
+  margin-bottom: 3.2mm;
+  padding-bottom: 2.4mm;
   border-bottom: 1.3pt solid #111;
 }
 
@@ -105,20 +138,20 @@
 }
 
 .a7-descrizione-box {
-  margin: 0 0 2.5mm;
-  min-height: 16mm;
+  margin: 0.5mm 0 3mm;
+  min-height: 18mm;
 }
 
 .a7-descrizione-fill {
   display: block;
   width: 100%;
-  min-height: 14mm;
-  padding: 0.8mm 1mm 1mm;
+  min-height: 16mm;
+  padding: 1mm 1.2mm 1.2mm;
   border-bottom: 0.7pt solid #222;
   white-space: pre-wrap;
   word-break: break-word;
-  line-height: 1.3;
-  font-size: 8.4pt;
+  line-height: 1.32;
+  font-size: 8.5pt;
   font-weight: 700;
 }
 
@@ -133,15 +166,15 @@
 }
 
 .a7-sign-compact {
-  margin: 2mm 0 1.6mm !important;
+  margin: 3.5mm 0 2.2mm !important;
 }
 
 .a7-sign-compact > p {
-  margin-bottom: 1.4mm !important;
+  margin-bottom: 1.6mm !important;
 }
 
 .a7-sign-compact .a7-sign-line {
-  margin-top: 3mm !important;
+  margin-top: 4mm !important;
 }
 
 .a7-notes-compact p,
@@ -156,7 +189,7 @@
   grid-template-columns: 1fr 28mm;
   gap: 4mm;
   align-items: end;
-  margin: 2mm 0 1.5mm;
+  margin: 3mm 0 2mm;
 }
 
 .a7-auth-main p {
@@ -199,7 +232,11 @@
 }
 
 .a7-facoltativa-page {
-  margin-top: 3mm;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  margin-top: 2mm;
+  min-height: 0;
 }
 
 .a7-list li {
@@ -209,11 +246,11 @@
 }
 
 .a7-section {
-  margin: 1.5mm 0 1.6mm !important;
-  padding: 1mm 0 !important;
+  margin: 0 0 2mm !important;
+  padding: 1.2mm 0 !important;
   border-top: 0.8pt solid #111;
   border-bottom: 0.5pt solid #999;
-  font-size: 8.2pt !important;
+  font-size: 8.3pt !important;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.01em;
@@ -249,14 +286,14 @@
 }
 
 .a7-body {
-  margin: 0 0 2mm;
+  margin: 0 0 2.4mm;
   text-align: justify;
-  font-size: 8.2pt;
-  line-height: 1.32;
+  font-size: 8.3pt;
+  line-height: 1.34;
 }
 
 .a7-list {
-  margin: 0 0 2mm;
+  margin: 0 0 2.4mm;
   padding-left: 4.2mm;
 }
 
@@ -278,7 +315,7 @@
 }
 
 .a7-sign {
-  margin: 4mm 0 3mm;
+  margin: 6mm 0 4mm;
 }
 
 .a7-sign > p {
@@ -286,7 +323,16 @@
 }
 
 .a7-sign-line {
-  margin-top: 5mm !important;
+  margin-top: 6mm !important;
+}
+
+.a7-facoltativa-page .a7-section {
+  margin-top: 1mm !important;
+}
+
+.a7-facoltativa-page .a7-notes {
+  margin-top: auto;
+  padding-top: 4mm;
 }
 
 .a7-notes {

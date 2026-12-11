@@ -21,6 +21,11 @@
   display: block;
 }
 
+.preview-scaler .a4-page.is-visible.a7-page {
+  display: flex;
+  flex-direction: column;
+}
+
 .mod-header {
   display: grid;
   grid-template-columns: 28mm 1fr;
@@ -240,11 +245,12 @@
   position: absolute;
   left: 12mm;
   right: 12mm;
-  bottom: 6mm;
+  bottom: 5.5mm;
   margin: 0;
   color: #666;
   font-size: 7.5pt;
   text-align: center;
+  line-height: 1.2;
 }
 
 .pdf-capture {
@@ -260,6 +266,11 @@
   display: block !important;
   margin: 0 0 2mm;
   box-shadow: none;
+}
+
+.pdf-capture .a4-page.a7-page {
+  display: flex !important;
+  flex-direction: column;
 }
 
 @media print {
