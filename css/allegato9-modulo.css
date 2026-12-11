@@ -93,9 +93,62 @@
   height: 28mm;
 }
 
-.a7-lista-fill {
-  align-self: end;
-  min-height: 8mm;
+.a7-lista-fill,
+.a7-lista-multiline {
+  align-self: stretch;
+  min-height: 14mm;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.25;
+  font-size: 8.6pt;
+}
+
+.a7-page .a7-head h3 {
+  font-size: 9.6pt;
+}
+
+.a7-body-sm {
+  font-size: 7.8pt !important;
+  margin-bottom: 1.6mm !important;
+}
+
+.a7-sign-compact {
+  margin: 2.2mm 0 1.8mm !important;
+}
+
+.a7-sign-compact > p {
+  margin-bottom: 1.6mm !important;
+}
+
+.a7-sign-compact .a7-sign-line {
+  margin-top: 3.5mm !important;
+}
+
+.a7-notes-compact p {
+  margin-bottom: 0.6mm !important;
+  font-size: 6.2pt !important;
+}
+
+.a7-auth-box {
+  padding: 2mm !important;
+}
+
+.a7-auth-box .a7-timbro {
+  margin-top: 4mm !important;
+}
+
+.a7-facoltativa-page {
+  margin-top: 4mm;
+}
+
+.a7-list li {
+  font-size: 7.4pt !important;
+  margin-bottom: 1.2mm !important;
+}
+
+.a7-section {
+  margin: 1.6mm 0 1.8mm !important;
+  font-size: 8.6pt !important;
 }
 
 .a7-head-plain {

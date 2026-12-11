@@ -61,11 +61,12 @@
         <form class="composer" id="form-allegato9" novalidate>
           <fieldset class="block">
             <legend>Dati della lista</legend>
-            <p class="block-hint">Obbligatorio: nome lista / descrizione del contrassegno. Il logo è facoltativo. La bozza si salva automaticamente su questo dispositivo.</p>
+            <p class="block-hint">Obbligatoria la descrizione del contrassegno (come depositata / denominazione lista). Il logo è facoltativo. La bozza si salva automaticamente su questo dispositivo.</p>
 
             <label class="field">
-              <span>Nome lista / descrizione contrassegno <em>*</em></span>
-              <input type="text" name="nomeLista" id="nomeLista" required maxlength="160" placeholder="Es. Lista Civica Futuro Grottaglie" autocomplete="organization" />
+              <span>Descrizione del contrassegno / denominazione lista <em>*</em></span>
+              <textarea name="nomeLista" id="nomeLista" required maxlength="500" rows="4" placeholder="Es. Lista Civica «Futuro Grottaglie» – descrizione del simbolo (colori, figure, motto) come da deposito"></textarea>
+              <span class="field-hint">Campo obbligatorio. Usa più righe se serve descrivere il simbolo elettorale.</span>
               <span class="field-msg" data-error-for="nomeLista" hidden></span>
             </label>
 
@@ -243,7 +244,7 @@
                       <div class="logo-slot logo-slot-a7" aria-label="Spazio contrassegno">
                         <img class="logo-img" id="mLogo1" alt="" hidden />
                       </div>
-                      <strong class="fill a7-lista-fill" id="mNomeLista1"></strong>
+                      <div class="fill a7-lista-fill" id="mNomeLista1"></div>
                     </div>
                   </div>
 
@@ -266,28 +267,19 @@
                     e di non essere consigliere in carica di altro Comune<sup>(3)</sup>.
                   </p>
 
-                  <div class="a7-sign">
+                  <div class="a7-sign a7-sign-compact">
                     <p><strong class="fill fill-inline fill-place" id="mLuogoFirma1">Grottaglie</strong>, addì <strong class="fill fill-date" id="mDataFirma1"></strong></p>
                     <p class="a7-sign-line">Firma del candidato alla carica di consigliere comunale ________________________________</p>
                   </div>
 
-                  <div class="a7-notes">
+                  <div class="a7-notes a7-notes-compact">
                     <p><sup>(1)</sup> Indicare il nome, il cognome, il luogo e la data di nascita del candidato alla carica di consigliere comunale; le donne coniugate o vedove possono aggiungere anche il cognome del marito.</p>
                     <p><sup>(2)</sup> Se l’interessato si sia presentato quale candidato in un altro comune e se le elezioni avvengono nella stessa data. ￫ Articolo 56, comma 1, primo periodo, del d.lgs. 18 agosto 2000, n. 267.</p>
                     <p><sup>(3)</sup> Articolo 56, comma 1, secondo periodo, del d.lgs. 18 agosto 2000, n. 267.</p>
                   </div>
-                </article>
-
-                <!-- Pagina 2 — autenticazione + parte facoltativa -->
-                <article class="a4-page page-back a7-page" data-page="2">
-                  <header class="a7-head a7-head-plain">
-                    <p class="a7-allegato">ALLEGATO 9</p>
-                    <p class="a7-kicker a7-kicker-sm">Elezione del sindaco e del consiglio comunale in tutti i comuni — prosecuzione</p>
-                    <p class="a7-lista-back">Lista: <strong id="mNomeLista2"></strong></p>
-                  </header>
 
                   <h4 class="a7-section">AUTENTICAZIONE DELLA FIRMA DEL CANDIDATO ALLA CARICA DI CONSIGLIERE COMUNALE</h4>
-                  <p class="a7-body">
+                  <p class="a7-body a7-body-sm">
                     A norma dell’articolo 21, comma 2, del d.P.R. 28 dicembre 2000, n. 445, certifico che è vera e autentica la firma apposta in mia presenza alla sopra estesa dichiarazione di accettazione della candidatura dal
                     sig. <strong class="fill fill-inline fill-wide" id="mAuthNome"></strong>,
                     nato a <strong class="fill fill-inline" id="mAuthNatoA"></strong>
@@ -296,9 +288,9 @@
                     da me identificato con il seguente documento: <strong class="fill fill-inline" id="mAuthDoc"></strong>
                     n. <strong class="fill fill-inline" id="mAuthDocN"></strong>.
                   </p>
-                  <p class="a7-body">Il sottoscrittore è stato preventivamente ammonito sulla responsabilità penale nella quale può incorrere in caso di dichiarazione mendace.</p>
+                  <p class="a7-body a7-body-sm">Il sottoscrittore è stato preventivamente ammonito sulla responsabilità penale nella quale può incorrere in caso di dichiarazione mendace.</p>
 
-                  <div class="a7-sign">
+                  <div class="a7-sign a7-sign-compact">
                     <p><strong class="fill fill-inline fill-place" id="mLuogoFirma2">Grottaglie</strong>, addì <strong class="fill fill-date" id="mDataFirma2"></strong></p>
                     <div class="a7-auth-box">
                       <p class="a7-sign-line">_______________________________________________</p>
@@ -306,9 +298,18 @@
                       <p class="a7-timbro">Timbro</p>
                     </div>
                   </div>
-                  <p class="a7-notes"><sup>(4)</sup> L’autenticazione della firma deve essere effettuata da una delle persone e secondo le modalità indicate nel paragrafo 1.3.3 e nel riquadro 7 delle istruzioni ministeriali (art. 14 della legge 21 marzo 1990, n. 53 e successive modificazioni).</p>
+                  <p class="a7-notes a7-notes-compact"><sup>(4)</sup> L’autenticazione della firma deve essere effettuata da una delle persone e secondo le modalità indicate nel paragrafo 1.3.3 e nel riquadro 7 delle istruzioni ministeriali (art. 14 della legge 21 marzo 1990, n. 53 e successive modificazioni).</p>
+                </article>
 
-                  <div id="parteFacoltativaBlock" class="a7-facoltativa">
+                <!-- Pagina 2 — solo parte facoltativa -->
+                <article class="a4-page page-back a7-page" data-page="2">
+                  <header class="a7-head a7-head-plain">
+                    <p class="a7-allegato">ALLEGATO 9</p>
+                    <p class="a7-kicker a7-kicker-sm">Elezione del sindaco e del consiglio comunale in tutti i comuni — retro</p>
+                    <p class="a7-lista-back">Lista / contrassegno: <strong class="a7-lista-multiline" id="mNomeLista2"></strong></p>
+                  </header>
+
+                  <div id="parteFacoltativaBlock" class="a7-facoltativa a7-facoltativa-page">
                     <h4 class="a7-section">PARTE FACOLTATIVA<sup>(5)</sup><br />DELLA DICHIARAZIONE DI ACCETTAZIONE DELLA CANDIDATURA</h4>
                     <p class="a7-body">
                       Il sottoscritto <strong class="fill fill-inline fill-wide" id="mDelegaNome"></strong>, ai sensi dell’articolo 1, comma 14, secondo periodo, della legge 9 gennaio 2019, n. 3, come modificato dall’articolo 38-bis, comma 7, lettera a), del decreto-legge 31 maggio 2021, n. 77, convertito, con modificazioni, dalla legge 29 luglio 2021, n. 108,

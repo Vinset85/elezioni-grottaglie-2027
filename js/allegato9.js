@@ -100,7 +100,7 @@
   }
 
   function clearFieldStates() {
-    $$(".field input, .field select").forEach((el) => {
+    $$(".field input, .field select, .field textarea").forEach((el) => {
       el.classList.remove("is-invalid", "is-warn", "is-valid");
       el.removeAttribute("aria-invalid");
     });
@@ -158,9 +158,11 @@
     );
 
     if (!d.nomeLista) {
-      if (forPdf || started) errors.push({ id: "nomeLista", message: "Campo obbligatorio." });
-    } else if (d.nomeLista.length < 3) {
-      errors.push({ id: "nomeLista", message: "Indica almeno 3 caratteri." });
+      if (forPdf || started) {
+        errors.push({ id: "nomeLista", message: "La descrizione del contrassegno è obbligatoria." });
+      }
+    } else if (d.nomeLista.length < 5) {
+      errors.push({ id: "nomeLista", message: "Descrivi il contrassegno con almeno 5 caratteri." });
     } else {
       setFieldState("nomeLista", "ok");
     }
@@ -273,7 +275,7 @@
 
     if (checklistEl) {
       const items = [];
-      items.push(d.nomeLista ? "✓ Nome lista / contrassegno" : "○ Nome lista / contrassegno");
+      items.push(d.nomeLista ? "✓ Descrizione contrassegno" : "○ Descrizione contrassegno (obbligatoria)");
       items.push(d.logo ? "✓ Logo caricato" : "○ Logo (facoltativo)");
       if (d.precompila) {
         items.push(d.cognome && d.nome ? "✓ Anagrafica candidato" : "○ Anagrafica candidato");
@@ -553,7 +555,7 @@
     const d = readForm();
     const result = validate(d, { forPdf: true });
     if (!d.nomeLista) {
-      setStatus("Inserisci il nome della lista / contrassegno (obbligatorio).", "is-error");
+      setStatus("Inserisci la descrizione del contrassegno (obbligatoria).", "is-error");
       $("#nomeLista").focus();
       return;
     }

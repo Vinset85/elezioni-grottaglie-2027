@@ -315,7 +315,8 @@ body {
 .field input[type="tel"],
 .field input[type="date"],
 .field input[type="number"],
-.field select {
+.field select,
+.field textarea {
   width: 100%;
   min-height: 44px;
   padding: 0.65rem 0.8rem;
@@ -327,31 +328,41 @@ body {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+.field textarea {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.45;
+}
+
 .field select {
   cursor: pointer;
 }
 
 .field input:focus,
-.field select:focus {
+.field select:focus,
+.field textarea:focus {
   outline: none;
   border-color: var(--glaze);
   box-shadow: 0 0 0 3px rgba(15, 110, 122, 0.18);
 }
 
 .field input.is-invalid,
-.field select.is-invalid {
+.field select.is-invalid,
+.field textarea.is-invalid {
   border-color: var(--danger);
   box-shadow: 0 0 0 3px rgba(155, 44, 44, 0.12);
 }
 
 .field input.is-warn,
-.field select.is-warn {
+.field select.is-warn,
+.field textarea.is-warn {
   border-color: #b7791f;
   box-shadow: 0 0 0 3px rgba(183, 121, 31, 0.14);
 }
 
 .field input.is-valid,
-.field select.is-valid {
+.field select.is-valid,
+.field textarea.is-valid {
   border-color: #2f855a;
 }
 
