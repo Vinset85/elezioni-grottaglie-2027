@@ -127,7 +127,8 @@
       nomeLista,
       descrizioneContrassegno,
       nConsiglieri: String(GROTTAGLIE_CONSIGLIERI),
-      dataElezione: blank(data.get("dataElezione")),
+      dataElezioneIso: blank(data.get("dataElezione")),
+      dataElezione: formatDateIt(data.get("dataElezione")),
       precompila: precompila.checked,
       cognome: blank(data.get("cognome")),
       nome: blank(data.get("nome")),
@@ -160,7 +161,7 @@
         d.descrizioneContrassegno ||
         d.precompila ||
         d.logo ||
-        d.dataElezione
+        d.dataElezioneIso
     );
 
     if (!d.nomeLista) {
@@ -195,10 +196,13 @@
       setFieldState("nConsiglieri", "ok");
     }
 
-    if (d.dataElezione && d.dataElezione.length < 4) {
-      warnings.push({ id: "dataElezione", message: "Data elezione troppo breve: meglio “maggio 2027” o la data ufficiale." });
-    } else if (d.dataElezione) {
-      setFieldState("dataElezione", "ok");
+    if (d.dataElezioneIso) {
+      const election = parseIsoDate(d.dataElezioneIso);
+      if (!election) {
+        errors.push({ id: "dataElezione", message: "Data elezione non valida." });
+      } else {
+        setFieldState("dataElezione", "ok");
+      }
     }
 
     if (d.precompila) {
@@ -416,7 +420,7 @@
       nomeLista: d.nomeLista,
       descrizioneContrassegno: d.descrizioneContrassegno,
       nConsiglieri: d.nConsiglieri,
-      dataElezione: d.dataElezione,
+      dataElezione: d.dataElezioneIso,
       precompila: d.precompila,
       cognome: d.cognome,
       nome: d.nome,
@@ -476,7 +480,10 @@
     );
     // Sempre 24 per Grottaglie
     assign("nConsiglieri", GROTTAGLIE_CONSIGLIERI);
-    assign("dataElezione", data.dataElezione);
+    // Accetta ISO salvato; ignora vecchie bozze testuali non-ISO
+    if (data.dataElezione && /^\d{4}-\d{2}-\d{2}$/.test(data.dataElezione)) {
+      assign("dataElezione", data.dataElezione);
+    }
     assign("cognome", data.cognome);
     assign("nome", data.nome);
     assign("cognomeConiuge", data.cognomeConiuge);
