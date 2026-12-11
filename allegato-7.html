@@ -61,21 +61,24 @@
         <form class="composer" id="form-allegato7" novalidate>
           <fieldset class="block">
             <legend>Dati della lista</legend>
-            <p class="block-hint">Obbligatorio: nome lista / descrizione del contrassegno. Il logo è facoltativo.</p>
+            <p class="block-hint">Obbligatorio: nome lista / descrizione del contrassegno. Il logo è facoltativo. La bozza si salva automaticamente su questo dispositivo.</p>
 
             <label class="field">
               <span>Nome lista / descrizione contrassegno <em>*</em></span>
               <input type="text" name="nomeLista" id="nomeLista" required maxlength="160" placeholder="Es. Lista Civica Futuro Grottaglie" autocomplete="organization" />
+              <span class="field-msg" data-error-for="nomeLista" hidden></span>
             </label>
 
             <div class="grid-2">
               <label class="field">
                 <span>N. consiglieri da eleggere</span>
-                <input type="number" name="nConsiglieri" id="nConsiglieri" min="1" max="60" value="16" />
+                <input type="number" name="nConsiglieri" id="nConsiglieri" min="1" max="60" step="1" value="16" inputmode="numeric" />
+                <span class="field-msg" data-error-for="nConsiglieri" hidden></span>
               </label>
               <label class="field">
                 <span>Data elezione</span>
-                <input type="text" name="dataElezione" id="dataElezione" maxlength="40" placeholder="Da definire / es. maggio 2027" />
+                <input type="text" name="dataElezione" id="dataElezione" maxlength="40" placeholder="Es. maggio 2027" />
+                <span class="field-msg" data-error-for="dataElezione" hidden></span>
               </label>
             </div>
 
@@ -101,17 +104,19 @@
               <input type="checkbox" id="precompilaDati" />
               <span>Compila i dati anagrafici per un Allegato 7 precompilato</span>
             </label>
-            <p class="block-hint">Senza questa opzione restano i campi in bianco da firmare e autenticare a mano.</p>
+            <p class="block-hint">Senza questa opzione restano i campi in bianco da firmare e autenticare a mano. Con prefill attivo, cognome, nome, luogo e data di nascita sono obbligatori.</p>
 
             <div class="anagrafica" id="anagraficaFields" hidden>
               <div class="grid-2">
                 <label class="field">
-                  <span>Cognome</span>
+                  <span>Cognome <em>*</em></span>
                   <input type="text" name="cognome" id="cognome" maxlength="80" autocomplete="family-name" />
+                  <span class="field-msg" data-error-for="cognome" hidden></span>
                 </label>
                 <label class="field">
-                  <span>Nome</span>
+                  <span>Nome <em>*</em></span>
                   <input type="text" name="nome" id="nome" maxlength="80" autocomplete="given-name" />
+                  <span class="field-msg" data-error-for="nome" hidden></span>
                 </label>
               </div>
 
@@ -122,39 +127,59 @@
 
               <div class="grid-2">
                 <label class="field">
-                  <span>Nato/a a</span>
-                  <input type="text" name="natoA" id="natoA" maxlength="80" />
+                  <span>Nato/a a <em>*</em></span>
+                  <input type="text" name="natoA" id="natoA" maxlength="80" placeholder="Comune di nascita" />
+                  <span class="field-msg" data-error-for="natoA" hidden></span>
                 </label>
                 <label class="field">
-                  <span>Data di nascita</span>
-                  <input type="date" name="dataNascita" id="dataNascita" />
+                  <span>Data di nascita <em>*</em></span>
+                  <input type="date" name="dataNascita" id="dataNascita" max="" />
+                  <span class="field-msg" data-error-for="dataNascita" hidden></span>
                 </label>
               </div>
 
               <label class="field">
                 <span>Altro Comune di candidatura (stessa data)</span>
                 <input type="text" name="altroComune" id="altroComune" maxlength="80" placeholder="Lasciare vuoto se non candidati altrove" />
+                <span class="field-hint">Compilare solo se ci si candida anche in un altro Comune nella stessa data (max 2).</span>
               </label>
 
               <label class="field">
                 <span>Domicilio (per sezione autenticazione)</span>
-                <input type="text" name="domicilio" id="domicilio" maxlength="160" placeholder="Via, n., CAP, Comune" />
+                <input type="text" name="domicilio" id="domicilio" maxlength="160" placeholder="Via/Piazza, n., CAP, Comune" autocomplete="street-address" />
+                <span class="field-msg" data-error-for="domicilio" hidden></span>
               </label>
 
               <div class="grid-2">
                 <label class="field">
                   <span>Tipo documento</span>
-                  <input type="text" name="tipoDocumento" id="tipoDocumento" maxlength="60" placeholder="Es. CI / Passaporto" />
+                  <select name="tipoDocumento" id="tipoDocumento">
+                    <option value="">— Seleziona —</option>
+                    <option value="Carta d'identità">Carta d'identità</option>
+                    <option value="Patente">Patente</option>
+                    <option value="Passaporto">Passaporto</option>
+                    <option value="Altro">Altro</option>
+                  </select>
+                  <span class="field-msg" data-error-for="tipoDocumento" hidden></span>
                 </label>
                 <label class="field">
                   <span>N. documento</span>
-                  <input type="text" name="nDocumento" id="nDocumento" maxlength="40" />
+                  <input type="text" name="nDocumento" id="nDocumento" maxlength="40" class="uppercase" autocomplete="off" />
+                  <span class="field-msg" data-error-for="nDocumento" hidden></span>
                 </label>
               </div>
 
+              <label class="field" id="tipoDocumentoAltroWrap" hidden>
+                <span>Specifica tipo documento</span>
+                <input type="text" name="tipoDocumentoAltro" id="tipoDocumentoAltro" maxlength="60" placeholder="Es. Permesso di soggiorno" />
+                <span class="field-msg" data-error-for="tipoDocumentoAltro" hidden></span>
+              </label>
+
               <label class="field">
-                <span>Luogo e data di firma</span>
+                <span>Data di firma</span>
                 <input type="date" name="dataFirma" id="dataFirma" />
+                <span class="field-msg" data-error-for="dataFirma" hidden></span>
+                <span class="field-hint">Luogo fissato a Grottaglie sul modello.</span>
               </label>
 
               <label class="toggle">
@@ -166,12 +191,19 @@
               <label class="field">
                 <span>Rappresentante / partito-movimento da delegare</span>
                 <input type="text" name="delegato" id="delegato" maxlength="160" placeholder="Di norma coincide con la lista" />
+                <span class="field-msg" data-error-for="delegato" hidden></span>
               </label>
             </div>
           </fieldset>
 
+          <div class="checklist-box" aria-live="polite">
+            <p class="checklist-title">Controllo campi</p>
+            <ul id="fieldChecklist" class="field-checklist"></ul>
+          </div>
+
           <div class="composer-actions">
             <button type="button" class="btn btn-primary" id="btn-genera-pdf">Scarica PDF</button>
+            <button type="button" class="btn btn-ghost" id="btn-salva-bozza">Salva bozza</button>
             <button type="reset" class="btn btn-ghost" id="btn-reset">Svuota campi</button>
           </div>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>

@@ -1,6 +1,9 @@
 (() => {
   "use strict";
 
+  const STORAGE_KEY = "allegato7-grottaglie-bozza-v1";
+  const GROTTAGLIE_CONSIGLIERI = 16;
+
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
@@ -16,21 +19,26 @@
   const btnRimuoviLogo = $("#btn-rimuovi-logo");
   const btnPdf = $("#btn-genera-pdf");
   const btnPdfHero = $("#btn-scarica-hero");
+  const btnSalva = $("#btn-salva-bozza");
   const previewScaler = $("#previewScaler");
   const pdfCapture = $("#pdfCapture");
   const parteFacoltativa = $("#parteFacoltativaBlock");
+  const checklistEl = $("#fieldChecklist");
 
   let logoDataUrl = "";
+  let logoFileName = "";
+  let delegatoTouched = false;
+  let saveTimer = null;
 
   function setStatus(message, type = "") {
     statusEl.textContent = message;
-    statusEl.classList.remove("is-error", "is-ok");
+    statusEl.classList.remove("is-error", "is-ok", "is-warn");
     if (type) statusEl.classList.add(type);
   }
 
   function formatDateIt(iso) {
     if (!iso) return "";
-    const [y, m, d] = iso.split("-");
+    const [y, m, d] = String(iso).split("-");
     if (!y || !m || !d) return "";
     return `${d}/${m}/${y}`;
   }
@@ -39,35 +47,242 @@
     return String(value || "").trim();
   }
 
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function parseIsoDate(iso) {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+    const [y, m, d] = iso.split("-").map(Number);
+    const dt = new Date(y, m - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+
+  function ageOn(dateIso, onDate = new Date()) {
+    const birth = parseIsoDate(dateIso);
+    if (!birth) return null;
+    let age = onDate.getFullYear() - birth.getFullYear();
+    const m = onDate.getMonth() - birth.getMonth();
+    if (m < 0 || (m === 0 && onDate.getDate() < birth.getDate())) age -= 1;
+    return age;
+  }
+
   function fullName(d) {
     const parts = [d.cognome, d.nome].filter(Boolean);
     let name = parts.join(" ");
-    if (d.cognomeConiuge) name = `${name} in ${d.cognomeConiuge}`.trim();
+    if (d.cognomeConiuge) name = `${name} coniugato/a ${d.cognomeConiuge}`.trim();
     return name;
+  }
+
+  function setFieldState(id, state, message = "") {
+    const input = document.getElementById(id);
+    const msg = document.querySelector(`[data-error-for="${id}"]`);
+    if (!input) return;
+    input.classList.remove("is-invalid", "is-warn", "is-valid");
+    input.removeAttribute("aria-invalid");
+    if (state === "error") {
+      input.classList.add("is-invalid");
+      input.setAttribute("aria-invalid", "true");
+    } else if (state === "warn") {
+      input.classList.add("is-warn");
+    } else if (state === "ok") {
+      input.classList.add("is-valid");
+    }
+    if (msg) {
+      msg.textContent = message;
+      msg.hidden = !message;
+      msg.classList.toggle("is-error", state === "error");
+      msg.classList.toggle("is-warn", state === "warn");
+    }
+  }
+
+  function clearFieldStates() {
+    $$(".field input, .field select").forEach((el) => {
+      el.classList.remove("is-invalid", "is-warn", "is-valid");
+      el.removeAttribute("aria-invalid");
+    });
+    $$(".field-msg").forEach((el) => {
+      el.hidden = true;
+      el.textContent = "";
+      el.classList.remove("is-error", "is-warn");
+    });
   }
 
   function readForm() {
     const data = new FormData(form);
     const nomeLista = blank(data.get("nomeLista"));
+    const tipoDoc = blank(data.get("tipoDocumento"));
+    const tipoDocAltro = blank(data.get("tipoDocumentoAltro"));
     return {
       nomeLista,
-      nConsiglieri: blank(data.get("nConsiglieri")) || "16",
+      nConsiglieri: blank(data.get("nConsiglieri")),
       dataElezione: blank(data.get("dataElezione")),
       precompila: precompila.checked,
       cognome: blank(data.get("cognome")),
       nome: blank(data.get("nome")),
       cognomeConiuge: blank(data.get("cognomeConiuge")),
       natoA: blank(data.get("natoA")),
+      dataNascitaIso: blank(data.get("dataNascita")),
       dataNascita: formatDateIt(data.get("dataNascita")),
       altroComune: blank(data.get("altroComune")),
       domicilio: blank(data.get("domicilio")),
-      tipoDocumento: blank(data.get("tipoDocumento")),
-      nDocumento: blank(data.get("nDocumento")),
+      tipoDocumento: tipoDoc === "Altro" ? tipoDocAltro || "Altro" : tipoDoc,
+      tipoDocumentoSelect: tipoDoc,
+      tipoDocumentoAltro: tipoDocAltro,
+      nDocumento: blank(data.get("nDocumento")).toUpperCase(),
+      dataFirmaIso: blank(data.get("dataFirma")),
       dataFirma: formatDateIt(data.get("dataFirma")),
       includiDelega: precompila.checked ? includiDelega.checked : true,
       delegato: blank(data.get("delegato")) || nomeLista,
       logo: logoDataUrl,
+      logoFileName,
     };
+  }
+
+  function validate(d, { forPdf = false } = {}) {
+    const errors = [];
+    const warnings = [];
+    clearFieldStates();
+
+    const started = Boolean(
+      d.nomeLista ||
+        d.precompila ||
+        d.logo ||
+        d.dataElezione ||
+        (d.nConsiglieri && d.nConsiglieri !== String(GROTTAGLIE_CONSIGLIERI))
+    );
+
+    if (!d.nomeLista) {
+      if (forPdf || started) errors.push({ id: "nomeLista", message: "Campo obbligatorio." });
+    } else if (d.nomeLista.length < 3) {
+      errors.push({ id: "nomeLista", message: "Indica almeno 3 caratteri." });
+    } else {
+      setFieldState("nomeLista", "ok");
+    }
+
+    const n = Number(d.nConsiglieri);
+    if (!d.nConsiglieri || !Number.isInteger(n) || n < 1 || n > 60) {
+      errors.push({ id: "nConsiglieri", message: "Inserisci un numero intero tra 1 e 60." });
+    } else if (n !== GROTTAGLIE_CONSIGLIERI) {
+      warnings.push({
+        id: "nConsiglieri",
+        message: `Per Grottaglie il valore atteso è ${GROTTAGLIE_CONSIGLIERI} (fascia 10.001–30.000 abitanti).`,
+      });
+    } else {
+      setFieldState("nConsiglieri", "ok");
+    }
+
+    if (d.dataElezione && d.dataElezione.length < 4) {
+      warnings.push({ id: "dataElezione", message: "Data elezione troppo breve: meglio “maggio 2027” o la data ufficiale." });
+    } else if (d.dataElezione) {
+      setFieldState("dataElezione", "ok");
+    }
+
+    if (d.precompila) {
+      if (!d.cognome) errors.push({ id: "cognome", message: "Obbligatorio in modalità precompilata." });
+      else setFieldState("cognome", "ok");
+
+      if (!d.nome) errors.push({ id: "nome", message: "Obbligatorio in modalità precompilata." });
+      else setFieldState("nome", "ok");
+
+      if (!d.natoA) errors.push({ id: "natoA", message: "Obbligatorio in modalità precompilata." });
+      else setFieldState("natoA", "ok");
+
+      if (!d.dataNascitaIso) {
+        errors.push({ id: "dataNascita", message: "Obbligatoria in modalità precompilata." });
+      } else {
+        const birth = parseIsoDate(d.dataNascitaIso);
+        if (!birth) {
+          errors.push({ id: "dataNascita", message: "Data non valida." });
+        } else if (birth > new Date()) {
+          errors.push({ id: "dataNascita", message: "La data di nascita non può essere futura." });
+        } else {
+          const age = ageOn(d.dataNascitaIso);
+          if (age !== null && age < 18) {
+            warnings.push({
+              id: "dataNascita",
+              message: "Età inferiore a 18 anni alla data odierna: verificare il requisito di elettorato passivo.",
+            });
+          } else {
+            setFieldState("dataNascita", "ok");
+          }
+        }
+      }
+
+      if (d.dataFirmaIso) {
+        const firma = parseIsoDate(d.dataFirmaIso);
+        if (!firma) {
+          errors.push({ id: "dataFirma", message: "Data firma non valida." });
+        } else {
+          const diffDays = (firma - new Date(todayIso())) / 86400000;
+          if (diffDays > 30) {
+            warnings.push({ id: "dataFirma", message: "Data firma molto nel futuro: verificare." });
+          } else {
+            setFieldState("dataFirma", "ok");
+          }
+        }
+      } else {
+        warnings.push({ id: "dataFirma", message: "Consigliata per precompilare luogo e data." });
+      }
+
+      if (d.tipoDocumentoSelect === "Altro" && !d.tipoDocumentoAltro) {
+        errors.push({ id: "tipoDocumentoAltro", message: "Specifica il tipo di documento." });
+      }
+
+      if (d.nDocumento && !/^[A-Z0-9/.\- ]{5,}$/i.test(d.nDocumento)) {
+        warnings.push({ id: "nDocumento", message: "Formato documento insolito: verifica il numero." });
+      } else if (d.nDocumento) {
+        setFieldState("nDocumento", "ok");
+      }
+
+      if (d.domicilio && d.domicilio.length < 8) {
+        warnings.push({ id: "domicilio", message: "Domicilio molto breve: includi via, n. e comune." });
+      } else if (d.domicilio) {
+        setFieldState("domicilio", "ok");
+      } else {
+        warnings.push({ id: "domicilio", message: "Utile per la sezione autenticazione della firma." });
+      }
+
+      if (d.includiDelega && !d.delegato) {
+        errors.push({ id: "delegato", message: "Indica il soggetto delegato al ritiro del casellario." });
+      } else if (d.includiDelega) {
+        setFieldState("delegato", "ok");
+      }
+
+      if ((d.tipoDocumentoSelect && d.tipoDocumentoSelect !== "") && !d.nDocumento) {
+        warnings.push({ id: "nDocumento", message: "Hai indicato il tipo documento ma non il numero." });
+      }
+      if (d.nDocumento && !d.tipoDocumentoSelect) {
+        warnings.push({ id: "tipoDocumento", message: "Hai indicato il numero ma non il tipo documento." });
+      }
+    }
+
+    errors.forEach((e) => setFieldState(e.id, "error", e.message));
+    warnings.forEach((w) => {
+      const input = document.getElementById(w.id);
+      if (input && input.classList.contains("is-invalid")) return;
+      setFieldState(w.id, "warn", w.message);
+    });
+
+    if (checklistEl) {
+      const items = [];
+      items.push(d.nomeLista ? "✓ Nome lista / contrassegno" : "○ Nome lista / contrassegno");
+      items.push(d.logo ? "✓ Logo caricato" : "○ Logo (facoltativo)");
+      if (d.precompila) {
+        items.push(d.cognome && d.nome ? "✓ Anagrafica candidato" : "○ Anagrafica candidato");
+        items.push(d.natoA && d.dataNascitaIso ? "✓ Luogo e data di nascita" : "○ Luogo e data di nascita");
+        items.push(d.includiDelega ? "✓ Delega casellario inclusa" : "○ Delega casellario esclusa");
+      } else {
+        items.push("○ Prefill anagrafica disattivo (campi in bianco)");
+      }
+      checklistEl.innerHTML = items.map((t) => `<li>${t}</li>`).join("");
+    }
+
+    if (forPdf && errors.length) {
+      return { ok: false, errors, warnings };
+    }
+    return { ok: errors.length === 0, errors, warnings };
   }
 
   function setFill(id, value) {
@@ -89,14 +304,31 @@
     });
   }
 
+  function syncDelegatoFromLista() {
+    if (delegatoTouched) return;
+    const lista = blank($("#nomeLista").value);
+    const delegato = $("#delegato");
+    if (delegato) delegato.value = lista;
+  }
+
+  function syncDocAltroVisibility() {
+    const wrap = $("#tipoDocumentoAltroWrap");
+    const select = $("#tipoDocumento");
+    if (!wrap || !select) return;
+    const show = select.value === "Altro";
+    wrap.hidden = !show;
+    if (!show) $("#tipoDocumentoAltro").value = "";
+  }
+
   function updatePreview() {
     const d = readForm();
     const use = d.precompila;
     const anag = use ? fullName(d) : "";
+    const result = validate(d);
 
     setFill("mNomeLista1", d.nomeLista);
     setFill("mNomeLista2", d.nomeLista || "________________");
-    setFill("mNConsiglieri", d.nConsiglieri);
+    setFill("mNConsiglieri", d.nConsiglieri || String(GROTTAGLIE_CONSIGLIERI));
     setFill("mDataElezione", d.dataElezione);
     setFill("mAnagrafica", anag);
     setFill("mNatoA", use ? d.natoA : "");
@@ -119,9 +351,125 @@
 
     applyLogo(d);
 
-    const canDownload = Boolean(d.nomeLista);
-    btnPdf.disabled = !canDownload;
-    btnPdfHero.disabled = !canDownload;
+    // PDF: nome lista sempre obbligatorio; in prefill anche i campi anagrafici minimi
+    const pdfOk = Boolean(d.nomeLista) && (!d.precompila || result.ok);
+    btnPdf.disabled = !pdfOk;
+    btnPdfHero.disabled = !pdfOk;
+
+    if (!statusEl.textContent.startsWith("PDF scaricato") && !statusEl.textContent.startsWith("Bozza salvata") && !statusEl.textContent.startsWith("Logo")) {
+      if (result.errors.length) {
+        setStatus(result.errors[0].message, "is-error");
+      } else if (result.warnings.length) {
+        setStatus(result.warnings[0].message, "is-warn");
+      } else if (d.nomeLista) {
+        setStatus("Campi in ordine. Puoi scaricare il PDF.", "is-ok");
+      } else {
+        setStatus("");
+      }
+    }
+  }
+
+  function scheduleSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveDraft, 450);
+  }
+
+  function saveDraft(manual = false) {
+    const d = readForm();
+    const payload = {
+      savedAt: new Date().toISOString(),
+      nomeLista: d.nomeLista,
+      nConsiglieri: d.nConsiglieri,
+      dataElezione: d.dataElezione,
+      precompila: d.precompila,
+      cognome: d.cognome,
+      nome: d.nome,
+      cognomeConiuge: d.cognomeConiuge,
+      natoA: d.natoA,
+      dataNascita: d.dataNascitaIso,
+      altroComune: d.altroComune,
+      domicilio: d.domicilio,
+      tipoDocumento: d.tipoDocumentoSelect,
+      tipoDocumentoAltro: d.tipoDocumentoAltro,
+      nDocumento: d.nDocumento,
+      dataFirma: d.dataFirmaIso,
+      includiDelega: includiDelega.checked,
+      delegato: blank($("#delegato").value),
+      delegatoTouched,
+      logoDataUrl,
+      logoFileName,
+    };
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      if (manual) setStatus("Bozza salvata su questo dispositivo.", "is-ok");
+    } catch (err) {
+      if (manual) setStatus("Impossibile salvare la bozza (storage pieno o bloccato).", "is-error");
+    }
+  }
+
+  function restoreDraft() {
+    let raw;
+    try {
+      raw = localStorage.getItem(STORAGE_KEY);
+    } catch {
+      return;
+    }
+    if (!raw) return;
+    let data;
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      return;
+    }
+
+    const assign = (id, value) => {
+      const el = document.getElementById(id);
+      if (el && value != null && value !== "") el.value = value;
+    };
+
+    assign("nomeLista", data.nomeLista);
+    assign("nConsiglieri", data.nConsiglieri || GROTTAGLIE_CONSIGLIERI);
+    assign("dataElezione", data.dataElezione);
+    assign("cognome", data.cognome);
+    assign("nome", data.nome);
+    assign("cognomeConiuge", data.cognomeConiuge);
+    assign("natoA", data.natoA);
+    assign("dataNascita", data.dataNascita);
+    assign("altroComune", data.altroComune);
+    assign("domicilio", data.domicilio);
+    assign("tipoDocumento", data.tipoDocumento);
+    assign("tipoDocumentoAltro", data.tipoDocumentoAltro);
+    assign("nDocumento", data.nDocumento);
+    assign("dataFirma", data.dataFirma);
+    assign("delegato", data.delegato);
+
+    if (typeof data.includiDelega === "boolean") includiDelega.checked = data.includiDelega;
+    delegatoTouched = Boolean(data.delegatoTouched);
+
+    if (data.precompila) {
+      precompila.checked = true;
+      anagrafica.hidden = false;
+    }
+
+    if (data.logoDataUrl) {
+      logoDataUrl = data.logoDataUrl;
+      logoFileName = data.logoFileName || "logo-salvato";
+      logoPreviewImg.src = logoDataUrl;
+      logoPreview.hidden = false;
+      logoDropText.textContent = logoFileName;
+      btnRimuoviLogo.hidden = false;
+    }
+
+    syncDocAltroVisibility();
+    setStatus("Bozza ripristinata da questo dispositivo.", "is-ok");
+  }
+
+  function clearDraft() {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      /* ignore */
+    }
   }
 
   function scalePreview() {
@@ -137,12 +485,14 @@
 
   function clearLogo() {
     logoDataUrl = "";
+    logoFileName = "";
     logoInput.value = "";
     logoPreview.hidden = true;
     logoPreviewImg.removeAttribute("src");
     logoDropText.textContent = "Carica immagine (PNG, JPG, WEBP, SVG)";
     btnRimuoviLogo.hidden = true;
     updatePreview();
+    scheduleSave();
   }
 
   function loadLogoFile(file) {
@@ -159,12 +509,14 @@
     const reader = new FileReader();
     reader.onload = () => {
       logoDataUrl = String(reader.result || "");
+      logoFileName = file.name;
       logoPreviewImg.src = logoDataUrl;
       logoPreview.hidden = false;
       logoDropText.textContent = file.name;
       btnRimuoviLogo.hidden = false;
       setStatus("Logo caricato.", "is-ok");
       updatePreview();
+      scheduleSave();
     };
     reader.onerror = () => setStatus("Impossibile leggere il file logo.", "is-error");
     reader.readAsDataURL(file);
@@ -186,9 +538,16 @@
 
   async function generatePdf() {
     const d = readForm();
+    const result = validate(d, { forPdf: true });
     if (!d.nomeLista) {
       setStatus("Inserisci il nome della lista / contrassegno (obbligatorio).", "is-error");
       $("#nomeLista").focus();
+      return;
+    }
+    if (d.precompila && !result.ok) {
+      setStatus(result.errors[0]?.message || "Correggi i campi evidenziati prima del PDF.", "is-error");
+      const first = result.errors[0] && document.getElementById(result.errors[0].id);
+      if (first) first.focus();
       return;
     }
 
@@ -196,6 +555,10 @@
       setStatus("Librerie PDF non disponibili. Ricarica la pagina.", "is-error");
       return;
     }
+
+    // Normalizza n. documento in maiuscolo nel campo
+    if ($("#nDocumento").value) $("#nDocumento").value = blank($("#nDocumento").value).toUpperCase();
+    updatePreview();
 
     btnPdf.disabled = true;
     btnPdfHero.disabled = true;
@@ -242,6 +605,7 @@
         .slice(0, 48);
       const filename = `allegato-7-${safeName || "lista"}.pdf`;
       pdf.save(filename);
+      saveDraft();
       setStatus(`PDF scaricato: ${filename}`, "is-ok");
     } catch (err) {
       console.error(err);
@@ -252,18 +616,34 @@
     }
   }
 
-  form.addEventListener("input", updatePreview);
-  form.addEventListener("change", updatePreview);
+  form.addEventListener("input", (e) => {
+    if (e.target && e.target.id === "nomeLista") syncDelegatoFromLista();
+    if (e.target && e.target.id === "nDocumento") {
+      const pos = e.target.selectionStart;
+      e.target.value = e.target.value.toUpperCase();
+      if (typeof pos === "number") e.target.setSelectionRange(pos, pos);
+    }
+    updatePreview();
+    scheduleSave();
+  });
+  form.addEventListener("change", () => {
+    syncDocAltroVisibility();
+    updatePreview();
+    scheduleSave();
+  });
 
   precompila.addEventListener("change", () => {
     anagrafica.hidden = !precompila.checked;
     if (precompila.checked && !$("#dataFirma").value) {
-      $("#dataFirma").value = new Date().toISOString().slice(0, 10);
+      $("#dataFirma").value = todayIso();
     }
-    if (precompila.checked && !$("#delegato").value) {
-      $("#delegato").value = $("#nomeLista").value;
-    }
+    if (precompila.checked) syncDelegatoFromLista();
     updatePreview();
+    scheduleSave();
+  });
+
+  $("#delegato").addEventListener("input", () => {
+    delegatoTouched = blank($("#delegato").value) !== blank($("#nomeLista").value);
   });
 
   logoInput.addEventListener("change", () => {
@@ -290,14 +670,19 @@
   btnRimuoviLogo.addEventListener("click", clearLogo);
   btnPdf.addEventListener("click", generatePdf);
   btnPdfHero.addEventListener("click", generatePdf);
+  if (btnSalva) btnSalva.addEventListener("click", () => saveDraft(true));
 
   form.addEventListener("reset", () => {
     setTimeout(() => {
       anagrafica.hidden = true;
-      $("#nConsiglieri").value = "16";
+      $("#nConsiglieri").value = String(GROTTAGLIE_CONSIGLIERI);
       includiDelega.checked = true;
+      delegatoTouched = false;
       clearLogo();
-      setStatus("");
+      clearDraft();
+      clearFieldStates();
+      syncDocAltroVisibility();
+      setStatus("Campi svuotati.", "is-ok");
       updatePreview();
     }, 0);
   });
@@ -317,6 +702,12 @@
   });
 
   window.addEventListener("resize", scalePreview);
+
+  const dataNascitaEl = $("#dataNascita");
+  if (dataNascitaEl) dataNascitaEl.max = todayIso();
+
+  restoreDraft();
+  syncDocAltroVisibility();
   updatePreview();
   scalePreview();
 })();

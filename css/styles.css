@@ -308,7 +308,9 @@ body {
 .field input[type="text"],
 .field input[type="email"],
 .field input[type="tel"],
-.field input[type="date"] {
+.field input[type="date"],
+.field input[type="number"],
+.field select {
   width: 100%;
   min-height: 44px;
   padding: 0.65rem 0.8rem;
@@ -320,10 +322,79 @@ body {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.field input:focus {
+.field select {
+  cursor: pointer;
+}
+
+.field input:focus,
+.field select:focus {
   outline: none;
   border-color: var(--glaze);
   box-shadow: 0 0 0 3px rgba(15, 110, 122, 0.18);
+}
+
+.field input.is-invalid,
+.field select.is-invalid {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(155, 44, 44, 0.12);
+}
+
+.field input.is-warn,
+.field select.is-warn {
+  border-color: #b7791f;
+  box-shadow: 0 0 0 3px rgba(183, 121, 31, 0.14);
+}
+
+.field input.is-valid,
+.field select.is-valid {
+  border-color: #2f855a;
+}
+
+.field-msg {
+  display: block;
+  margin-top: -0.15rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+.field-msg.is-error {
+  color: var(--danger);
+}
+
+.field-msg.is-warn {
+  color: #8a5a12;
+}
+
+.form-status.is-warn {
+  color: #8a5a12;
+}
+
+.checklist-box {
+  margin: 0 0 1.1rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 253, 248, 0.65);
+}
+
+.checklist-title {
+  margin: 0 0 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.field-checklist {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.28rem;
+  font-size: 0.9rem;
+  color: var(--ink);
 }
 
 .input-short {
