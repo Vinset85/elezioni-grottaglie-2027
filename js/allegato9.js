@@ -1,13 +1,14 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "allegato7-grottaglie-bozza-v2";
+  const STORAGE_KEY = "allegato9-grottaglie-bozza-v1";
+  const LEGACY_STORAGE_KEYS = ["allegato7-grottaglie-bozza-v2", "allegato7-grottaglie-bozza-v1"];
   const GROTTAGLIE_CONSIGLIERI = 24;
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-  const form = $("#form-allegato7");
+  const form = $("#form-allegato9");
   const statusEl = $("#formStatus");
   const precompila = $("#precompilaDati");
   const anagrafica = $("#anagraficaFields");
@@ -69,7 +70,7 @@
   }
 
   function fullName(d) {
-    // Nota (1) Allegato 7: nome, cognome; eventuali cognome del marito
+    // Nota (1) Allegato 9: nome, cognome; eventuali cognome del marito
     const parts = [d.nome, d.cognome].filter(Boolean);
     let name = parts.join(" ");
     if (d.cognomeConiuge) name = `${name} coniugata/vedova ${d.cognomeConiuge}`.trim();
@@ -416,6 +417,12 @@
     let raw;
     try {
       raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        for (const key of LEGACY_STORAGE_KEYS) {
+          raw = localStorage.getItem(key);
+          if (raw) break;
+        }
+      }
     } catch {
       return;
     }
@@ -609,7 +616,7 @@
         .replace(/[^a-z0-9àèéìòù]+/gi, "-")
         .replace(/^-|-$/g, "")
         .slice(0, 48);
-      const filename = `allegato-7-${safeName || "lista"}.pdf`;
+      const filename = `allegato-9-${safeName || "lista"}.pdf`;
       pdf.save(filename);
       saveDraft();
       setStatus(`PDF scaricato: ${filename}`, "is-ok");

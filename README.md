@@ -10,7 +10,7 @@ Pagina web per generare il **modulo di pre-adesione** delle liste elettorali per
 | Pagina | URL |
 | --- | --- |
 | Modulo di pre-adesione | [/](https://vinset85.github.io/elezioni-grottaglie-2027/) |
-| Allegato 7 ufficiale | [/allegato-7.html](https://vinset85.github.io/elezioni-grottaglie-2027/allegato-7.html) |
+| Allegato 9 ufficiale | [/allegato-9.html](https://vinset85.github.io/elezioni-grottaglie-2027/allegato-9.html) |
 
 ## Cosa fa
 
@@ -21,11 +21,12 @@ Pagina web per generare il **modulo di pre-adesione** delle liste elettorali per
 - Download PDF A4 di **2 pagine** (fronte/retro)
 - Elaborazione **solo nel browser**: nessun invio dati a server
 
-### Allegato 7
-- Modello ministeriale di accettazione candidatura a consigliere comunale
+### Allegato 9
+- Modello ministeriale (Pubblicazione n.1 Amministrative ed. 2026) di accettazione candidatura a consigliere comunale
 - Logo e nome lista / contrassegno
 - Prefill anagrafica + sezione autenticazione + delega casellario (parte facoltativa, comuni > 15.000 ab.)
 - PDF A4 fronte/retro; la firma va comunque autenticata da pubblico ufficiale
+- Nota: nell’ed. 2026 l’Allegato 7 riguarda il sindaco; per i consiglieri il modello corretto è l’Allegato 9
 
 ## Anteprima locale
 
@@ -62,4 +63,4 @@ Oppure importa il repository da [vercel.com/new](https://vercel.com/new).
 
 ## Contenuto del PDF
 
-Testo allineato al modulo ufficiale di pre-adesione (documento di riferimento del progetto). Il PDF ha valore organizzativo interno e di consenso privacy: non sostituisce il modello ministeriale (Allegato 7).
+Testo allineato al modulo ufficiale di pre-adesione (documento di riferimento del progetto). Il PDF ha valore organizzativo interno e di consenso privacy: non sostituisce il modello ministeriale (Allegato 9).
