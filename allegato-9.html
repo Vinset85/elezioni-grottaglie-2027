@@ -61,13 +61,19 @@
         <form class="composer" id="form-allegato9" novalidate>
           <fieldset class="block">
             <legend>Dati della lista</legend>
-            <p class="block-hint">Obbligatoria la descrizione del contrassegno (come depositata / denominazione lista). Il logo è facoltativo. La bozza si salva automaticamente su questo dispositivo.</p>
+            <p class="block-hint">Nome lista e descrizione del contrassegno sono obbligatori. Il logo grafico è facoltativo (in alto a destra sul modulo). La bozza si salva automaticamente su questo dispositivo.</p>
 
             <label class="field">
-              <span>Descrizione del contrassegno / denominazione lista <em>*</em></span>
-              <textarea name="nomeLista" id="nomeLista" required maxlength="500" rows="4" placeholder="Es. Lista Civica «Futuro Grottaglie» – descrizione del simbolo (colori, figure, motto) come da deposito"></textarea>
-              <span class="field-hint">Campo obbligatorio. Usa più righe se serve descrivere il simbolo elettorale.</span>
+              <span>Nome lista <em>*</em></span>
+              <input type="text" name="nomeLista" id="nomeLista" required maxlength="120" placeholder="Es. Lista Civica Futuro Grottaglie" autocomplete="organization" />
               <span class="field-msg" data-error-for="nomeLista" hidden></span>
+            </label>
+
+            <label class="field">
+              <span>Descrizione del contrassegno <em>*</em></span>
+              <textarea name="descrizioneContrassegno" id="descrizioneContrassegno" required maxlength="600" rows="4" placeholder="Descrizione del simbolo elettorale (colori, figure, motto) come da deposito"></textarea>
+              <span class="field-hint">Campo obbligatorio. Usa più righe se serve.</span>
+              <span class="field-msg" data-error-for="descrizioneContrassegno" hidden></span>
             </label>
 
             <div class="grid-2">
@@ -85,8 +91,8 @@
             </div>
 
             <div class="field logo-field">
-              <span>Logo / contrassegno elettorale</span>
-              <p class="field-hint">Facoltativo. Se assente, lo spazio resta bianco.</p>
+              <span>Logo grafico (in alto a destra sul modulo)</span>
+              <p class="field-hint">Facoltativo. Se assente, lo spazio in alto a destra resta bianco, senza contorni.</p>
               <div class="logo-row">
                 <label class="logo-drop" for="logoFile">
                   <input type="file" id="logoFile" name="logoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
@@ -224,28 +230,29 @@
               <div id="moduloRoot" class="modulo-root">
                 <!-- Pagina 1 — dichiarazione di accettazione (testo Allegato 9) -->
                 <article class="a4-page page-front is-visible a7-page" data-page="1">
-                  <header class="a7-head">
-                    <p class="a7-allegato">ALLEGATO 9</p>
-                    <p class="a7-kicker">Elezione del sindaco e del consiglio comunale<br />in tutti i comuni</p>
-                    <h3>MODELLO DI DICHIARAZIONE DI ACCETTAZIONE DELLA CANDIDATURA ALLA CARICA DI CONSIGLIERE COMUNALE CONTENENTE ANCHE LA DICHIARAZIONE SOSTITUTIVA DEL CANDIDATO MEDESIMO IN CUI SI ATTESTA L’INSUSSISTENZA DELLE CONDIZIONI DI INCANDIDABILITÀ</h3>
-                    <p class="a7-refs">Articolo 28, quarto e settimo comma, e articolo 32, sesto e settimo comma, numero 2), del testo unico di cui al d.P.R. 16 maggio 1960, n. 570<br />Articoli 10 e 12 del d.lgs. 31 dicembre 2012, n. 235<br />Articoli 143, comma 11, e 248, comma 5, del d.lgs. 18 agosto 2000, n. 267</p>
+                  <header class="a7-head a7-head-with-logo">
+                    <div class="a7-head-text">
+                      <p class="a7-allegato">ALLEGATO 9</p>
+                      <p class="a7-kicker">Elezione del sindaco e del consiglio comunale<br />in tutti i comuni</p>
+                      <h3>MODELLO DI DICHIARAZIONE DI ACCETTAZIONE DELLA CANDIDATURA ALLA CARICA DI CONSIGLIERE COMUNALE CONTENENTE ANCHE LA DICHIARAZIONE SOSTITUTIVA DEL CANDIDATO MEDESIMO IN CUI SI ATTESTA L’INSUSSISTENZA DELLE CONDIZIONI DI INCANDIDABILITÀ</h3>
+                      <p class="a7-refs">Articolo 28, quarto e settimo comma, e articolo 32, sesto e settimo comma, numero 2), del testo unico di cui al d.P.R. 16 maggio 1960, n. 570<br />Articoli 10 e 12 del d.lgs. 31 dicembre 2012, n. 235<br />Articoli 143, comma 11, e 248, comma 5, del d.lgs. 18 agosto 2000, n. 267</p>
+                    </div>
+                    <div class="a7-logo-top" id="mLogoWrap1" aria-label="Contrassegno elettorale">
+                      <img class="logo-img" id="mLogo1" alt="" hidden />
+                    </div>
                   </header>
 
                   <p class="a7-body">
                     Il sottoscritto <strong class="fill fill-inline fill-wide" id="mAnagrafica"></strong><sup>(1)</sup>,
                     nato a <strong class="fill fill-inline" id="mNatoA"></strong>
                     il <strong class="fill fill-inline" id="mDataNascita"></strong>,
-                    dichiara di accettare la candidatura alla carica di consigliere comunale nella
+                    dichiara di accettare la candidatura alla carica di consigliere comunale nella lista
+                    <strong class="fill fill-inline fill-wide" id="mNomeLista1"></strong>
+                    recante il contrassegno
                   </p>
 
-                  <div class="a7-contrassegno">
-                    <p class="a7-contrassegno-label">lista recante il contrassegno</p>
-                    <div class="a7-contrassegno-row">
-                      <div class="logo-slot logo-slot-a7" aria-label="Spazio contrassegno">
-                        <img class="logo-img" id="mLogo1" alt="" hidden />
-                      </div>
-                      <div class="fill a7-lista-fill" id="mNomeLista1"></div>
-                    </div>
+                  <div class="a7-descrizione-box">
+                    <div class="fill a7-descrizione-fill" id="mDescrizione1"></div>
                   </div>
 
                   <p class="a7-body">
@@ -290,12 +297,16 @@
                   </p>
                   <p class="a7-body a7-body-sm">Il sottoscrittore è stato preventivamente ammonito sulla responsabilità penale nella quale può incorrere in caso di dichiarazione mendace.</p>
 
-                  <div class="a7-sign a7-sign-compact">
-                    <p><strong class="fill fill-inline fill-place" id="mLuogoFirma2">Grottaglie</strong>, addì <strong class="fill fill-date" id="mDataFirma2"></strong></p>
-                    <div class="a7-auth-box">
-                      <p class="a7-sign-line">_______________________________________________</p>
-                      <p>Firma leggibile (nome e cognome per esteso) e qualifica del pubblico ufficiale che procede all’autenticazione<sup>(4)</sup></p>
-                      <p class="a7-timbro">Timbro</p>
+                  <div class="a7-auth-row">
+                    <div class="a7-auth-main">
+                      <p><strong class="fill fill-inline fill-place" id="mLuogoFirma2">Grottaglie</strong>, addì <strong class="fill fill-date" id="mDataFirma2"></strong></p>
+                      <p class="a7-sign-line a7-sign-line-auth">Firma leggibile (nome e cognome per esteso) e qualifica del pubblico ufficiale che procede all’autenticazione<sup>(4)</sup></p>
+                      <p class="a7-sign-underline">_______________________________________________</p>
+                    </div>
+                    <div class="a7-timbro-zone" aria-label="Zona timbro autenticatore">
+                      <div class="a7-timbro-circle">
+                        <span>Timbro</span>
+                      </div>
                     </div>
                   </div>
                   <p class="a7-notes a7-notes-compact"><sup>(4)</sup> L’autenticazione della firma deve essere effettuata da una delle persone e secondo le modalità indicate nel paragrafo 1.3.3 e nel riquadro 7 delle istruzioni ministeriali (art. 14 della legge 21 marzo 1990, n. 53 e successive modificazioni).</p>
@@ -303,10 +314,15 @@
 
                 <!-- Pagina 2 — solo parte facoltativa -->
                 <article class="a4-page page-back a7-page" data-page="2">
-                  <header class="a7-head a7-head-plain">
-                    <p class="a7-allegato">ALLEGATO 9</p>
-                    <p class="a7-kicker a7-kicker-sm">Elezione del sindaco e del consiglio comunale in tutti i comuni — retro</p>
-                    <p class="a7-lista-back">Lista / contrassegno: <strong class="a7-lista-multiline" id="mNomeLista2"></strong></p>
+                  <header class="a7-head a7-head-with-logo a7-head-plain">
+                    <div class="a7-head-text">
+                      <p class="a7-allegato">ALLEGATO 9</p>
+                      <p class="a7-kicker a7-kicker-sm">Elezione del sindaco e del consiglio comunale in tutti i comuni — retro</p>
+                      <p class="a7-lista-back">Lista: <strong id="mNomeLista2"></strong></p>
+                    </div>
+                    <div class="a7-logo-top a7-logo-top-sm" id="mLogoWrap2" aria-label="Contrassegno elettorale">
+                      <img class="logo-img" id="mLogo2" alt="" hidden />
+                    </div>
                   </header>
 
                   <div id="parteFacoltativaBlock" class="a7-facoltativa a7-facoltativa-page">

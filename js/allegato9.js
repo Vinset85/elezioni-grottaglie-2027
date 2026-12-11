@@ -1,8 +1,12 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "allegato9-grottaglie-bozza-v1";
-  const LEGACY_STORAGE_KEYS = ["allegato7-grottaglie-bozza-v2", "allegato7-grottaglie-bozza-v1"];
+  const STORAGE_KEY = "allegato9-grottaglie-bozza-v3";
+  const LEGACY_STORAGE_KEYS = [
+    "allegato9-grottaglie-bozza-v1",
+    "allegato7-grottaglie-bozza-v2",
+    "allegato7-grottaglie-bozza-v1",
+  ];
   const GROTTAGLIE_CONSIGLIERI = 24;
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -114,12 +118,14 @@
   function readForm() {
     const data = new FormData(form);
     const nomeLista = blank(data.get("nomeLista"));
+    const descrizioneContrassegno = blank(data.get("descrizioneContrassegno"));
     const tipoDoc = blank(data.get("tipoDocumento"));
     const tipoDocAltro = blank(data.get("tipoDocumentoAltro"));
     // Sempre 24: valore di legge per Grottaglie (pop. legale 30.869)
     if ($("#nConsiglieri")) $("#nConsiglieri").value = String(GROTTAGLIE_CONSIGLIERI);
     return {
       nomeLista,
+      descrizioneContrassegno,
       nConsiglieri: String(GROTTAGLIE_CONSIGLIERI),
       dataElezione: blank(data.get("dataElezione")),
       precompila: precompila.checked,
@@ -151,20 +157,28 @@
 
     const started = Boolean(
       d.nomeLista ||
+        d.descrizioneContrassegno ||
         d.precompila ||
         d.logo ||
-        d.dataElezione ||
-        (d.nConsiglieri && d.nConsiglieri !== String(GROTTAGLIE_CONSIGLIERI))
+        d.dataElezione
     );
 
     if (!d.nomeLista) {
-      if (forPdf || started) {
-        errors.push({ id: "nomeLista", message: "La descrizione del contrassegno è obbligatoria." });
-      }
-    } else if (d.nomeLista.length < 5) {
-      errors.push({ id: "nomeLista", message: "Descrivi il contrassegno con almeno 5 caratteri." });
+      if (forPdf || started) errors.push({ id: "nomeLista", message: "Il nome lista è obbligatorio." });
+    } else if (d.nomeLista.length < 3) {
+      errors.push({ id: "nomeLista", message: "Indica almeno 3 caratteri." });
     } else {
       setFieldState("nomeLista", "ok");
+    }
+
+    if (!d.descrizioneContrassegno) {
+      if (forPdf || started) {
+        errors.push({ id: "descrizioneContrassegno", message: "La descrizione del contrassegno è obbligatoria." });
+      }
+    } else if (d.descrizioneContrassegno.length < 5) {
+      errors.push({ id: "descrizioneContrassegno", message: "Descrivi il contrassegno con almeno 5 caratteri." });
+    } else {
+      setFieldState("descrizioneContrassegno", "ok");
     }
 
     const n = Number(d.nConsiglieri);
@@ -275,8 +289,9 @@
 
     if (checklistEl) {
       const items = [];
-      items.push(d.nomeLista ? "✓ Descrizione contrassegno" : "○ Descrizione contrassegno (obbligatoria)");
-      items.push(d.logo ? "✓ Logo caricato" : "○ Logo (facoltativo)");
+      items.push(d.nomeLista ? "✓ Nome lista" : "○ Nome lista (obbligatorio)");
+      items.push(d.descrizioneContrassegno ? "✓ Descrizione contrassegno" : "○ Descrizione contrassegno (obbligatoria)");
+      items.push(d.logo ? "✓ Logo in alto a destra" : "○ Logo (facoltativo)");
       if (d.precompila) {
         items.push(d.cognome && d.nome ? "✓ Anagrafica candidato" : "○ Anagrafica candidato");
         items.push(d.natoA && d.dataNascitaIso ? "✓ Luogo e data di nascita" : "○ Luogo e data di nascita");
@@ -299,15 +314,21 @@
   }
 
   function applyLogo(data) {
-    ["mLogo1", "mLogo2"].forEach((id) => {
-      const img = document.getElementById(id);
+    [
+      ["mLogo1", "mLogoWrap1"],
+      ["mLogo2", "mLogoWrap2"],
+    ].forEach(([imgId, wrapId]) => {
+      const img = document.getElementById(imgId);
+      const wrap = document.getElementById(wrapId);
       if (!img) return;
       if (data.logo) {
         img.src = data.logo;
         img.hidden = false;
+        if (wrap) wrap.classList.add("has-logo");
       } else {
         img.removeAttribute("src");
         img.hidden = true;
+        if (wrap) wrap.classList.remove("has-logo");
       }
     });
   }
@@ -336,6 +357,7 @@
 
     setFill("mNomeLista1", d.nomeLista);
     setFill("mNomeLista2", d.nomeLista || "________________");
+    setFill("mDescrizione1", d.descrizioneContrassegno);
     setFill("mNConsiglieri", d.nConsiglieri || String(GROTTAGLIE_CONSIGLIERI));
     setFill("mDataElezione", d.dataElezione);
     setFill("mAnagrafica", anag);
@@ -359,8 +381,8 @@
 
     applyLogo(d);
 
-    // PDF: nome lista sempre obbligatorio; in prefill anche i campi anagrafici minimi
-    const pdfOk = Boolean(d.nomeLista) && (!d.precompila || result.ok);
+    // PDF: nome lista + descrizione contrassegno obbligatori; in prefill anche anagrafica
+    const pdfOk = Boolean(d.nomeLista && d.descrizioneContrassegno) && (!d.precompila || result.ok);
     btnPdf.disabled = !pdfOk;
     btnPdfHero.disabled = !pdfOk;
 
@@ -369,7 +391,7 @@
         setStatus(result.errors[0].message, "is-error");
       } else if (result.warnings.length) {
         setStatus(result.warnings[0].message, "is-warn");
-      } else if (d.nomeLista) {
+      } else if (d.nomeLista && d.descrizioneContrassegno) {
         setStatus("Campi in ordine. Puoi scaricare il PDF.", "is-ok");
       } else {
         setStatus("");
@@ -387,6 +409,7 @@
     const payload = {
       savedAt: new Date().toISOString(),
       nomeLista: d.nomeLista,
+      descrizioneContrassegno: d.descrizioneContrassegno,
       nConsiglieri: d.nConsiglieri,
       dataElezione: d.dataElezione,
       precompila: d.precompila,
@@ -442,7 +465,11 @@
     };
 
     assign("nomeLista", data.nomeLista);
-    // Sempre 24 per Grottaglie (eventuali bozze con 16 vengono corrette)
+    assign(
+      "descrizioneContrassegno",
+      data.descrizioneContrassegno || data.nomeLista || ""
+    );
+    // Sempre 24 per Grottaglie
     assign("nConsiglieri", GROTTAGLIE_CONSIGLIERI);
     assign("dataElezione", data.dataElezione);
     assign("cognome", data.cognome);
@@ -555,8 +582,13 @@
     const d = readForm();
     const result = validate(d, { forPdf: true });
     if (!d.nomeLista) {
-      setStatus("Inserisci la descrizione del contrassegno (obbligatoria).", "is-error");
+      setStatus("Inserisci il nome della lista (obbligatorio).", "is-error");
       $("#nomeLista").focus();
+      return;
+    }
+    if (!d.descrizioneContrassegno) {
+      setStatus("Inserisci la descrizione del contrassegno (obbligatoria).", "is-error");
+      $("#descrizioneContrassegno").focus();
       return;
     }
     if (d.precompila && !result.ok) {
