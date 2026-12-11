@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Genera l’Allegato 7 ufficiale: dichiarazione di accettazione della candidatura a consigliere comunale per le Amministrative 2027 di Grottaglie." />
+  <title>Allegato 7 · Accettazione candidatura · Grottaglie 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/modulo.css" />
+  <link rel="stylesheet" href="css/allegato7-modulo.css" />
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <p class="brand">Grottaglie · Amministrative 2027</p>
+      <nav class="header-nav">
+        <a href="index.html">Pre-adesione</a>
+        <a href="#compila">Compila</a>
+        <a href="#anteprima">Anteprima</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">Modello ministeriale</p>
+          <h1>Allegato 7</h1>
+          <p class="hero-lead">Dichiarazione ufficiale di accettazione della candidatura a Consigliere Comunale, con firma da autenticare. Inserisci nome lista e logo; opzionalmente precompila i dati del candidato.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#compila">Inizia a compilare</a>
+            <button type="button" class="btn btn-ghost" id="btn-scarica-hero" disabled>Scarica PDF</button>
+          </div>
+          <p class="hero-note">Elaborazione locale. La firma va autenticata da un pubblico ufficiale abilitato (art. 14 L. 53/1990).</p>
+        </div>
+        <aside class="hero-panel" aria-label="Sintesi servizio">
+          <div class="panel-item">
+            <span class="panel-label">Modello</span>
+            <strong>Allegato 7 · Ministero</strong>
+          </div>
+          <div class="panel-item">
+            <span class="panel-label">Formato</span>
+            <strong>PDF A4 · 2 pagine</strong>
+          </div>
+          <div class="panel-item">
+            <span class="panel-label">Comune</span>
+            <strong>Grottaglie (TA)</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="editor" id="compila">
+      <div class="wrap editor-grid">
+        <form class="composer" id="form-allegato7" novalidate>
+          <fieldset class="block">
+            <legend>Dati della lista</legend>
+            <p class="block-hint">Obbligatorio: nome lista / descrizione del contrassegno. Il logo è facoltativo.</p>
+
+            <label class="field">
+              <span>Nome lista / descrizione contrassegno <em>*</em></span>
+              <input type="text" name="nomeLista" id="nomeLista" required maxlength="160" placeholder="Es. Lista Civica Futuro Grottaglie" autocomplete="organization" />
+            </label>
+
+            <div class="grid-2">
+              <label class="field">
+                <span>N. consiglieri da eleggere</span>
+                <input type="number" name="nConsiglieri" id="nConsiglieri" min="1" max="60" value="16" />
+              </label>
+              <label class="field">
+                <span>Data elezione</span>
+                <input type="text" name="dataElezione" id="dataElezione" maxlength="40" placeholder="Da definire / es. maggio 2027" />
+              </label>
+            </div>
+
+            <div class="field logo-field">
+              <span>Logo / contrassegno elettorale</span>
+              <p class="field-hint">Facoltativo. Se assente, lo spazio resta bianco.</p>
+              <div class="logo-row">
+                <label class="logo-drop" for="logoFile">
+                  <input type="file" id="logoFile" name="logoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
+                  <span class="logo-drop-text" id="logoDropText">Carica immagine (PNG, JPG, WEBP, SVG)</span>
+                </label>
+                <button type="button" class="btn btn-ghost btn-small" id="btn-rimuovi-logo" hidden>Rimuovi</button>
+              </div>
+              <div class="logo-preview" id="logoPreview" hidden>
+                <img id="logoPreviewImg" alt="Anteprima logo lista" />
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="block">
+            <legend>Dati del candidato</legend>
+            <label class="toggle">
+              <input type="checkbox" id="precompilaDati" />
+              <span>Compila i dati anagrafici per un Allegato 7 precompilato</span>
+            </label>
+            <p class="block-hint">Senza questa opzione restano i campi in bianco da firmare e autenticare a mano.</p>
+
+            <div class="anagrafica" id="anagraficaFields" hidden>
+              <div class="grid-2">
+                <label class="field">
+                  <span>Cognome</span>
+                  <input type="text" name="cognome" id="cognome" maxlength="80" autocomplete="family-name" />
+                </label>
+                <label class="field">
+                  <span>Nome</span>
+                  <input type="text" name="nome" id="nome" maxlength="80" autocomplete="given-name" />
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Eventuale cognome del coniuge (facoltativo)</span>
+                <input type="text" name="cognomeConiuge" id="cognomeConiuge" maxlength="80" placeholder="Solo se si intende aggiungerlo" />
+              </label>
+
+              <div class="grid-2">
+                <label class="field">
+                  <span>Nato/a a</span>
+                  <input type="text" name="natoA" id="natoA" maxlength="80" />
+                </label>
+                <label class="field">
+                  <span>Data di nascita</span>
+                  <input type="date" name="dataNascita" id="dataNascita" />
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Altro Comune di candidatura (stessa data)</span>
+                <input type="text" name="altroComune" id="altroComune" maxlength="80" placeholder="Lasciare vuoto se non candidati altrove" />
+              </label>
+
+              <label class="field">
+                <span>Domicilio (per sezione autenticazione)</span>
+                <input type="text" name="domicilio" id="domicilio" maxlength="160" placeholder="Via, n., CAP, Comune" />
+              </label>
+
+              <div class="grid-2">
+                <label class="field">
+                  <span>Tipo documento</span>
+                  <input type="text" name="tipoDocumento" id="tipoDocumento" maxlength="60" placeholder="Es. CI / Passaporto" />
+                </label>
+                <label class="field">
+                  <span>N. documento</span>
+                  <input type="text" name="nDocumento" id="nDocumento" maxlength="40" />
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Luogo e data di firma</span>
+                <input type="date" name="dataFirma" id="dataFirma" />
+              </label>
+
+              <label class="toggle">
+                <input type="checkbox" id="includiDelega" checked />
+                <span>Includi parte facoltativa: delega casellario giudiziale</span>
+              </label>
+              <p class="block-hint">Prevista per comuni con popolazione superiore a 15.000 abitanti (Grottaglie rientra).</p>
+
+              <label class="field">
+                <span>Rappresentante / partito-movimento da delegare</span>
+                <input type="text" name="delegato" id="delegato" maxlength="160" placeholder="Di norma coincide con la lista" />
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="composer-actions">
+            <button type="button" class="btn btn-primary" id="btn-genera-pdf">Scarica PDF</button>
+            <button type="reset" class="btn btn-ghost" id="btn-reset">Svuota campi</button>
+          </div>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="preview-column" id="anteprima">
+          <div class="preview-toolbar">
+            <h2>Anteprima Allegato 7</h2>
+            <div class="page-switch" role="tablist" aria-label="Pagine modulo">
+              <button type="button" class="page-tab is-active" data-page="1" role="tab" aria-selected="true">Fronte</button>
+              <button type="button" class="page-tab" data-page="2" role="tab" aria-selected="false">Retro</button>
+            </div>
+          </div>
+          <div class="preview-stage">
+            <div class="preview-scaler" id="previewScaler">
+              <div id="moduloRoot" class="modulo-root">
+                <!-- Pagina 1 -->
+                <article class="a4-page page-front is-visible a7-page" data-page="1">
+                  <header class="a7-head">
+                    <p class="a7-allegato">ALLEGATO 7</p>
+                    <p class="a7-kicker">Elezione del sindaco e del consiglio comunale in tutti i comuni</p>
+                    <h3>Modello di dichiarazione di accettazione della candidatura alla carica di consigliere comunale contenente anche la dichiarazione sostitutiva del candidato medesimo in cui si attesta l’insussistenza delle condizioni di incandidabilità</h3>
+                    <p class="a7-refs">Articolo 28, quarto e settimo comma, e articolo 32, sesto e settimo comma, n. 2), del testo unico di cui al d.P.R. 16 maggio 1960, n. 570 · Articoli 10 e 12 del d.lgs. 31 dicembre 2012, n. 235 · Articoli 143, comma 11, e 248, comma 5, del d.lgs. 18 agosto 2000, n. 267</p>
+                  </header>
+
+                  <div class="a7-contrassegno">
+                    <div class="logo-slot logo-slot-a7" aria-label="Spazio contrassegno">
+                      <img class="logo-img" id="mLogo1" alt="" hidden />
+                    </div>
+                    <div class="a7-contrassegno-meta">
+                      <span class="a7-label">Lista recante il contrassegno</span>
+                      <strong class="fill" id="mNomeLista1"></strong>
+                    </div>
+                  </div>
+
+                  <p class="a7-body">
+                    Il/La sottoscritto/a <strong class="fill fill-inline" id="mAnagrafica"></strong><sup>(1)</sup>,
+                    nato/a a <strong class="fill fill-inline" id="mNatoA"></strong>
+                    il <strong class="fill fill-inline" id="mDataNascita"></strong>,
+                    dichiara di accettare la candidatura alla carica di consigliere comunale nella lista recante il contrassegno sopra indicato,
+                    per l’elezione del sindaco e di n. <strong class="fill fill-inline fill-num" id="mNConsiglieri"></strong>
+                    consiglieri per il Comune di <strong class="fill fill-inline" id="mComune">Grottaglie</strong>
+                    che si svolgerà il <strong class="fill fill-inline" id="mDataElezione"></strong>.
+                  </p>
+
+                  <p class="a7-body">
+                    Il sottoscritto, consapevole delle sanzioni penali nelle quali, a norma dell’articolo 46 del d.P.R. 28 dicembre 2000, n. 445, può incorrere in caso di dichiarazioni non veritiere o uso di atti falsi, dichiara di non trovarsi in una delle seguenti condizioni ostative alla candidatura:
+                  </p>
+                  <ul class="a7-list">
+                    <li>incandidabilità disciplinata a norma e per gli effetti dell’articolo 10, comma 1, e dell’articolo 12, comma 1, del decreto legislativo 31 dicembre 2012, n. 235 (condanne definitive per determinati reati);</li>
+                    <li>incandidabilità disciplinate dagli articoli 143, comma 11 (incandidabilità degli amministratori responsabili di condotte che hanno dato causa allo scioglimento ex articolo 143), e 248, comma 5 (amministratori responsabili di aver contribuito al dissesto finanziario dell’ente locale), del decreto legislativo 18 agosto 2000, n. 267.</li>
+                  </ul>
+
+                  <p class="a7-body">
+                    Il sottoscritto dichiara inoltre di non aver accettato la candidatura a consigliere per altre liste per l’elezione del medesimo consiglio comunale, di non essersi presentato candidato in altri comuni oltre che in quello di <strong class="fill fill-inline" id="mAltroComune"></strong><sup>(2)</sup>, e di non essere consigliere in carica di altro Comune<sup>(3)</sup>.
+                  </p>
+
+                  <div class="a7-sign">
+                    <p>Grottaglie, addì <strong class="fill fill-date" id="mDataFirma1"></strong></p>
+                    <p class="a7-sign-line">Firma del candidato alla carica di consigliere comunale ________________________________</p>
+                  </div>
+
+                  <div class="a7-notes">
+                    <p><sup>(1)</sup> Indicare il nome, il cognome, il luogo e la data di nascita del candidato alla carica di consigliere comunale; le donne coniugate o vedove possono aggiungere anche il cognome del marito.</p>
+                    <p><sup>(2)</sup> Se l’interessato si sia presentato quale candidato in un altro comune e se le elezioni avvengano nella stessa data. Art. 56, comma 1, primo periodo, d.lgs. 267/2000.</p>
+                    <p><sup>(3)</sup> Art. 56, comma 1, secondo periodo, d.lgs. 18 agosto 2000, n. 267.</p>
+                  </div>
+                  <p class="page-footer">Allegato 7 · Pagina 1 di 2 · Fronte</p>
+                </article>
+
+                <!-- Pagina 2 -->
+                <article class="a4-page page-back a7-page" data-page="2">
+                  <header class="a7-head a7-head-back">
+                    <div class="logo-slot logo-slot-sm" aria-label="Spazio logo lista">
+                      <img class="logo-img" id="mLogo2" alt="" hidden />
+                    </div>
+                    <div>
+                      <p class="a7-allegato">ALLEGATO 7 · RETRO</p>
+                      <p class="a7-back-title">Comune di Grottaglie (TA) — Lista: <strong id="mNomeLista2"></strong></p>
+                    </div>
+                  </header>
+
+                  <h4 class="a7-section">Autenticazione della firma del candidato alla carica di consigliere comunale</h4>
+                  <p class="a7-body">
+                    A norma dell’articolo 21, comma 2, del d.P.R. 28 dicembre 2000, n. 445, certifico che è vera e autentica la firma apposta in mia presenza alla sopra estesa dichiarazione di accettazione della candidatura dal
+                    sig./sig.ra <strong class="fill fill-inline" id="mAuthNome"></strong>,
+                    nato/a a <strong class="fill fill-inline" id="mAuthNatoA"></strong>
+                    il <strong class="fill fill-inline" id="mAuthDataNascita"></strong>,
+                    domiciliato/a in <strong class="fill fill-inline" id="mAuthDomicilio"></strong>,
+                    da me identificato/a con il seguente documento: <strong class="fill fill-inline" id="mAuthDoc"></strong>
+                    n. <strong class="fill fill-inline" id="mAuthDocN"></strong>.
+                  </p>
+                  <p class="a7-body">Il sottoscrittore è stato preventivamente ammonito sulla responsabilità penale nella quale può incorrere in caso di dichiarazione mendace.</p>
+
+                  <div class="a7-sign">
+                    <p>Grottaglie, addì <strong class="fill fill-date" id="mDataFirma2"></strong></p>
+                    <div class="a7-auth-box">
+                      <p>Firma leggibile (nome e cognome per esteso) e qualifica del pubblico ufficiale che procede all’autenticazione<sup>(4)</sup></p>
+                      <p class="a7-sign-line">_______________________________________________</p>
+                      <p class="a7-timbro">Timbro</p>
+                    </div>
+                  </div>
+                  <p class="a7-notes"><sup>(4)</sup> L’autenticazione della firma deve essere effettuata da una delle persone e secondo le modalità indicate dall’art. 14 della legge 21 marzo 1990, n. 53 e successive modificazioni.</p>
+
+                  <div id="parteFacoltativaBlock" class="a7-facoltativa">
+                    <h4 class="a7-section">Parte facoltativa della dichiarazione di accettazione della candidatura</h4>
+                    <p class="a7-body">
+                      Il/La sottoscritto/a <strong class="fill fill-inline" id="mDelegaNome"></strong>, ai sensi dell’articolo 1, comma 14, secondo periodo, della legge 9 gennaio 2019, n. 3, come modificato dall’articolo 38-bis, comma 7, lettera a), del decreto-legge 31 maggio 2021, n. 77, convertito, con modificazioni, dalla legge 29 luglio 2021, n. 108,
+                    </p>
+                    <p class="a7-consent">ESPRIME IL PROPRIO CONSENSO E DELEGA</p>
+                    <p class="a7-body">
+                      il rappresentante legale del partito / movimento politico <strong class="fill fill-inline" id="mDelegato"></strong>,
+                      o persona da lui delegata, alla richiesta e al ritiro del certificato del casellario giudiziale, di cui all’articolo 24 del testo unico di cui al d.P.R. 14 novembre 2002, n. 313, riferito alla propria persona.
+                    </p>
+                    <div class="a7-sign">
+                      <p>Grottaglie, addì <strong class="fill fill-date" id="mDataFirma3"></strong></p>
+                      <p class="a7-sign-line">Firma del candidato ________________________________</p>
+                    </div>
+                    <p class="a7-notes"><sup>(5)</sup> Tale parte facoltativa può essere compilata soltanto dai candidati a consigliere comunale nei comuni con popolazione superiore a 15.000 abitanti.</p>
+                  </div>
+
+                  <div class="a7-legal-box">
+                    <p><strong>Avvertenza:</strong> il presente modello riproduce il contenuto dell’Allegato 7 delle istruzioni ministeriali per la presentazione e l’ammissione delle candidature. Ha valore solo dopo firma autografa e autenticazione da parte di soggetto abilitato. Non sostituisce eventuali aggiornamenti ufficiali del Ministero dell’Interno.</p>
+                  </div>
+                  <p class="page-footer">Allegato 7 · Pagina 2 di 2 · Retro</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Allegato 7 · Accettazione candidatura consigliere comunale · Comune di Grottaglie (TA)</p>
+      <p><a href="index.html" class="footer-link">Torna al modulo di pre-adesione</a></p>
+    </div>
+  </footer>
+
+  <div id="pdfCapture" class="pdf-capture" aria-hidden="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <script src="js/allegato7.js"></script>
+</body>
+</html>

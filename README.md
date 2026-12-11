@@ -5,13 +5,27 @@ Pagina web per generare il **modulo di pre-adesione** delle liste elettorali per
 **Sito online:** https://vinset85.github.io/elezioni-grottaglie-2027/  
 **Repository:** https://github.com/Vinset85/elezioni-grottaglie-2027
 
+## Servizi
+
+| Pagina | URL |
+| --- | --- |
+| Modulo di pre-adesione | [/](https://vinset85.github.io/elezioni-grottaglie-2027/) |
+| Allegato 7 ufficiale | [/allegato-7.html](https://vinset85.github.io/elezioni-grottaglie-2027/allegato-7.html) |
+
 ## Cosa fa
 
+### Pre-adesione
 - Nome lista obbligatorio (compila tutti gli spazi previsti)
 - Logo / contrassegno facoltativo (se assente lo spazio resta bianco)
 - Dati anagrafici facoltativi per PDF precompilato
 - Download PDF A4 di **2 pagine** (fronte/retro)
 - Elaborazione **solo nel browser**: nessun invio dati a server
+
+### Allegato 7
+- Modello ministeriale di accettazione candidatura a consigliere comunale
+- Logo e nome lista / contrassegno
+- Prefill anagrafica + sezione autenticazione + delega casellario (parte facoltativa, comuni > 15.000 ab.)
+- PDF A4 fronte/retro; la firma va comunque autenticata da pubblico ufficiale
 
 ## Anteprima locale
 

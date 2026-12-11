@@ -540,6 +540,16 @@ body {
   margin: 0;
 }
 
+.footer-link {
+  color: rgba(244, 238, 226, 0.85);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-link:hover {
+  color: #fff;
+}
+
 @keyframes rise {
   from {
     opacity: 0;
